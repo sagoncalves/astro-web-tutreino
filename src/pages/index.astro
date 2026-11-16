@@ -11,22 +11,25 @@ import { createPageMeta, PAGE_META, WA, waLink } from '../utils/meta';
 const metaData = createPageMeta('/', PAGE_META.home);
 const trialStarter = waLink('Hola, quiero probar el plan Starter de Tutreino 30 días gratis.');
 const trialPro = waLink('Hola, quiero probar el plan Pro de Tutreino 30 días gratis.');
+const trialElite = waLink('Hola, quiero probar el plan Elite de Tutreino, con el CRM de WhatsApp, 30 días gratis.');
 // Visitors who saw US$ say so in the chat, so it's clear which price they were looking at
 const trialStarterUsd = waLink('Hola, quiero probar el plan Starter de Tutreino 30 días gratis. Vi el precio en dólares.');
 const trialProUsd = waLink('Hola, quiero probar el plan Pro de Tutreino 30 días gratis. Vi el precio en dólares.');
+const trialEliteUsd = waLink('Hola, quiero probar el plan Elite de Tutreino, con el CRM de WhatsApp, 30 días gratis. Vi el precio en dólares.');
 
 // Single source for the visible FAQ and its FAQPage JSON-LD, so they can't drift apart
 const faqs = [
   { q: '¿Qué es Tutreino exactamente?', a: 'Es un sistema de gestión para gimnasios y entrenadores personales, disponible como SaaS en app.tutreino.com. Incluye un panel administrativo para tu equipo y una app propia donde tus socios reservan clases, pagan, siguen su rutina y registran su progreso.' },
   { q: '¿Sirve para gimnasios con varias sucursales?', a: 'Sí. Podés gestionar múltiples sedes desde una sola cuenta: agenda, staff, socios y métricas separados por sucursal, con visión consolidada para los administradores generales.' },
   { q: '¿Qué es el white label del plan Pro?', a: 'En el plan Pro, adentro de la app tus socios ven tu logo, tus colores y tu nombre. En las tiendas, la app se publica a nombre de Tutreino. Ideal para gimnasios grandes que quieren su propia identidad.' },
+  { q: '¿Qué incluye el CRM de WhatsApp del plan Elite?', a: 'Conectamos el WhatsApp Business de tu gimnasio a Tutreino. Un asistente con IA responde a quien escribe, le cuenta tus planes y horarios y lo anota como interesado. Tu equipo sigue cada conversación desde el panel hasta que se inscribe, le escribe a socios que vencen o dejaron de venir, y manda mensajes a grupos con plantillas aprobadas por Meta.' },
   { q: '¿Cómo funcionan las rutinas con inteligencia artificial?', a: 'El sistema genera rutinas personalizadas según el objetivo, nivel y progreso de cada socio, y las periodiza automáticamente semana a semana. El entrenador puede ajustarlas, combinarlas con su criterio o publicarlas tal cual.' },
   { q: '¿Qué pueden hacer los socios desde su app?', a: 'Reservar clases, pagar membresías (incluyendo pagos recurrentes y por transferencia), ver y seguir su rutina, registrar su progreso y completar formularios de intake, lesiones y satisfacción.' },
   { q: '¿Puedo crear usuarios para mis entrenadores y otros administradores?', a: 'Sí. Podés crear cuentas para entrenadores, recepcionistas u otros administradores, y asignarles permisos según su rol: qué pueden ver, editar o gestionar dentro del sistema.' },
   { q: '¿Cómo ayuda Tutreino a reducir las bajas de socios?', a: 'El sistema analiza asistencia, pagos y respuestas de satisfacción para identificar socios en riesgo de darse de baja, y te avisa antes de que pase para que puedas actuar a tiempo.' },
   { q: '¿Puedo probarlo antes de pagar?', a: 'Sí, 30 días gratis y sin tarjeta. Si no te convence, no pagás nada y conservás todos tus datos.' },
 ];
-const faqCols = [faqs.slice(0, 4), faqs.slice(4)];
+const faqCols = [faqs.slice(0, 5), faqs.slice(5)];
 
 // The first quote leads at a larger size; the rest follow in a strip
 const quotes = [
@@ -67,6 +70,13 @@ const showTestimonials = false;
       },
       {
         "@type": "Offer",
+        "name": "Elite",
+        "price": "5000",
+        "priceCurrency": "UYU",
+        "description": "Todo lo del plan Pro más el CRM de WhatsApp integrado: WhatsApp Business del gimnasio en el panel, asistente con IA que responde y anota interesados, seguimiento de interesados, mensajes a grupos con plantillas de Meta y tareas automáticas para el equipo"
+      },
+      {
+        "@type": "Offer",
         "name": "Starter",
         "price": "40",
         "priceCurrency": "USD",
@@ -78,6 +88,13 @@ const showTestimonials = false;
         "price": "65",
         "priceCurrency": "USD",
         "description": "Socios y sucursales ilimitadas, app con white label, rutinas con IA y periodización automática, predicción de bajas, permisos por rol, seguimiento de lesiones y progreso"
+      },
+      {
+        "@type": "Offer",
+        "name": "Elite",
+        "price": "125",
+        "priceCurrency": "USD",
+        "description": "Todo lo del plan Pro más el CRM de WhatsApp integrado: WhatsApp Business del gimnasio en el panel, asistente con IA que responde y anota interesados, seguimiento de interesados, mensajes a grupos con plantillas de Meta y tareas automáticas para el equipo"
       }
     ]
   })} />
@@ -490,7 +507,7 @@ const showTestimonials = false;
           <article class="h-vprice h-vprice-featured">
             <div class="h-vprice-head">
               <h3>Pro <span class="h-hot">Popular</span></h3>
-              <p class="h-vprice-tag">Todo incluido</p>
+              <p class="h-vprice-tag">Para crecer</p>
             </div>
             <div class="h-vprice-amount">
               <span class="h-cur">UYU</span>
@@ -509,6 +526,28 @@ const showTestimonials = false;
               <li>Soporte prioritario</li>
             </ul>
             <a href={trialPro} data-uyu-href={trialPro} data-usd-href={trialProUsd} class="h-vprice-cta primary" target="_blank" rel="noopener noreferrer"><WaGlyph />Probar 30 días gratis</a>
+          </article>
+
+          <article class="h-vprice h-vprice-elite">
+            <div class="h-vprice-head">
+              <h3>Elite</h3>
+              <p class="h-vprice-tag"><WaGlyph />Pro + CRM de WhatsApp</p>
+            </div>
+            <div class="h-vprice-amount">
+              <span class="h-cur">UYU</span>
+              <span class="h-amt" data-uyu-mensual="5.000" data-uyu-anual="4.583" data-usd-mensual="125" data-usd-anual="115">5.000</span>
+              <span class="h-per">/ mes</span>
+            </div>
+            <p class="h-vprice-anual" data-uyu="Facturado anual · UYU 55.000/año" data-usd="Facturado anual · US$ 1.375/año" hidden>Facturado anual · UYU 55.000/año</p>
+            <ul>
+              <li><b>Todo lo del plan Pro</b></li>
+              <li>Tu WhatsApp Business, dentro del panel</li>
+              <li>IA que responde y anota interesados</li>
+              <li>Seguimiento de cada interesado</li>
+              <li>Mensajes a grupos por WhatsApp</li>
+              <li>Tareas automáticas para tu equipo</li>
+            </ul>
+            <a href={trialElite} data-uyu-href={trialElite} data-usd-href={trialEliteUsd} class="h-vprice-cta" target="_blank" rel="noopener noreferrer"><WaGlyph />Probar 30 días gratis</a>
           </article>
         </div>
 
@@ -999,12 +1038,24 @@ const showTestimonials = false;
 .h-bill-opt.active .h-bill-save { background: rgba(255,255,255,.2); color: #fff; }
 .h-cur-line { margin: -18px auto 30px; text-align: center; font-size: 15px; color: var(--ink-2); }
 .h-cur-switch { padding: 6px 2px; margin-block: -6px; border: none; background: none; color: var(--brand-ink); font-family: inherit; font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.h-price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 920px; margin: 0 auto; }
-@media(max-width:720px) { .h-price-grid { grid-template-columns: 1fr; } }
+.h-price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1180px; margin: 0 auto; }
+/* Tablets: Starter and Pro side by side, Elite full width below with its list in two columns */
+@media(max-width:1079px) {
+  .h-price-grid, .h-enterprise { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 920px; }
+  .h-vprice-elite { grid-column: 1 / -1; }
+  .h-price-grid .h-vprice-elite ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
+}
+@media(max-width:720px) {
+  .h-price-grid { grid-template-columns: 1fr; }
+  .h-price-grid .h-vprice-elite ul { display: flex; }
+}
 .h-vprice { display: flex; flex-direction: column; gap: 20px; padding: 32px; background: #fff; border: 1px solid var(--line); border-radius: 22px; }
 .h-vprice-featured { background: var(--brand-soft); border-color: var(--brand); }
 .h-vprice-head h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--f-head); font-weight: 800; font-size: 28px; line-height: 1; letter-spacing: -.025em; color: var(--ink); }
 .h-vprice-tag { margin: 6px 0 0; font-size: 15px; color: var(--mute); }
+.h-vprice-elite .h-vprice-tag { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink-2); }
+.h-vprice-elite .h-vprice-tag .wa-glyph { width: 18px; height: 18px; color: var(--wa); }
+.h-vprice li b { color: var(--ink); }
 .h-hot { font-family: var(--f-text); font-size: 13px; font-weight: 700; letter-spacing: 0; padding: 3px 10px; border-radius: 999px; background: var(--plate-yellow); color: var(--ink); }
 .h-vprice-amount { display: flex; align-items: baseline; gap: 7px; }
 .h-cur, .h-per { font-size: 15px; font-weight: 700; color: var(--ink-2); }
@@ -1026,7 +1077,7 @@ const showTestimonials = false;
 .h-vprice-cta.primary:hover { background: var(--brand-deep); }
 .h-vprice-cta .wa-glyph { width: 19px; height: 19px; }
 
-.h-enterprise { max-width: 920px; margin: 16px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 24px 28px; flex-wrap: wrap; padding: 28px 32px; background: #fff; border: 1px solid var(--line); border-radius: 22px; }
+.h-enterprise { max-width: 1180px; margin: 16px auto 0; display: flex; align-items: center; justify-content: space-between; gap: 24px 28px; flex-wrap: wrap; padding: 28px 32px; background: #fff; border: 1px solid var(--line); border-radius: 22px; }
 .h-ent-copy { flex: 1; min-width: 260px; }
 .h-ent-copy h3 { margin: 0 0 6px; font-family: var(--f-head); font-weight: 800; font-size: 24px; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
 .h-ent-copy p { margin: 0; max-width: 520px; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
