@@ -33,3 +33,9 @@ Carrouseles fundacionales animation/
 
 # Reel sources, MP4 render script and rendered videos (local)
 reels/
+
+# Loose reel exports in the repo root (local)
+/*.mp4
+
+# ACCIONGYM materials for their posts (local)
+resources_posts-acciongym/
