@@ -27,3 +27,9 @@ npm-debug.log*
 
 # Local Claude overrides
 .claude/settings.local.json
+
+# Claude Design export (local copy)
+Carrouseles fundacionales animation/
+
+# Reel sources, MP4 render script and rendered videos (local)
+reels/
