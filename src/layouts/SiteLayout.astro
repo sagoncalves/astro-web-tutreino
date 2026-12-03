@@ -40,9 +40,11 @@ export interface Props {
    * The bar stays hidden while any element marked data-cta-bar-hide is on screen.
    */
   ctaBar?: boolean;
+  /** false hides the trial buttons in the nav (for visitors who are already clients) */
+  navCta?: boolean;
 }
 
-const { home, ctaBar, ...props } = Astro.props;
+const { home, ctaBar, navCta = true, ...props } = Astro.props;
 const fontsHref = 'https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap';
 ---
 
@@ -55,7 +57,7 @@ const fontsHref = 'https://fonts.googleapis.com/css2?family=League+Spartan:wght@
   <slot name="head" slot="head" />
 
   <div class:list={['h-root', ctaBar && 'h-has-bar']}>
-    <Navbar home={home} />
+    <Navbar home={home} cta={navCta} />
 
     <slot />
 

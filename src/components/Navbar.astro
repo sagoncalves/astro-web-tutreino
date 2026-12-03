@@ -9,9 +9,11 @@ import WaGlyph from './WaGlyph.astro';
  */
 export interface Props {
   home?: boolean;
+  /** false hides the "Probar gratis" buttons, e.g. on the page clients land on after paying */
+  cta?: boolean;
 }
 
-const { home = false } = Astro.props;
+const { home = false, cta = true } = Astro.props;
 const p = (anchor: string) => (home ? anchor : `/${anchor}`);
 ---
 
@@ -27,10 +29,12 @@ const p = (anchor: string) => (home ? anchor : `/${anchor}`);
     <a href={p('#faq')}>FAQ</a>
   </div>
   <div class="h-nav-right">
-    <a href={WA.trial} class="h-cta-mini" target="_blank" rel="noopener noreferrer">
-      <WaGlyph />
-      Probar gratis
-    </a>
+    {cta && (
+      <a href={WA.trial} class="h-cta-mini" target="_blank" rel="noopener noreferrer">
+        <WaGlyph />
+        Probar gratis
+      </a>
+    )}
     <button type="button" class="h-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="h-mobile-menu">
       <span></span><span></span><span></span>
     </button>
@@ -43,8 +47,8 @@ const p = (anchor: string) => (home ? anchor : `/${anchor}`);
   <a href={p('#socios')}>Socios</a>
   <a href={p('#precios')}>Precios</a>
   <a href={p('#faq')}>FAQ</a>
-  <a href={WA.trial} class="h-mm-cta" target="_blank" rel="noopener noreferrer"><WaGlyph />Probar 30 días gratis</a>
-  <p class="h-mm-note">Sin tarjeta</p>
+  {cta && <a href={WA.trial} class="h-mm-cta" target="_blank" rel="noopener noreferrer"><WaGlyph />Probar 30 días gratis</a>}
+  {cta && <p class="h-mm-note">Sin tarjeta</p>}
 </div>
 
 <script>

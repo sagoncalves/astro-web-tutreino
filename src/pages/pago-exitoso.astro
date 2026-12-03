@@ -1,0 +1,267 @@
+---
+/**
+ * /pago-exitoso: where clients land after paying their Tutreino plan.
+ * Set it as the payment's success URL (Mercado Pago back_urls.success or a payment link's return URL).
+ *
+ * The site is static, so the page reads what the payment provider adds to the URL in the browser:
+ *   status | collection_status   approved (default) · pending, in_process → "en proceso" · rejected → "no se completó"
+ *   payment_id | collection_id | preapproval_id   shown as the operation number, with a copy button
+ *   plan   starter | pro | elite, added by you when you make the link: /pago-exitoso?plan=pro
+ * Without any of these, or without JavaScript, it shows the confirmed state.
+ */
+import SiteLayout from '../layouts/SiteLayout.astro';
+import WaGlyph from '../components/WaGlyph.astro';
+import { SITE_CONFIG, waLink } from '../utils/meta';
+
+const PANEL_URL = 'https://app.tutreino.com';
+const waPaid = waLink('Hola, acabo de pagar mi plan de Tutreino.');
+const waFailed = waLink('Hola, intenté pagar mi plan de Tutreino y el pago no se completó.');
+// the script below rebuilds both messages with the plan and the operation number
+const waBase = waLink('');
+---
+<SiteLayout
+  title={`Pago confirmado — ${SITE_CONFIG.name}`}
+  description="Tu pago de Tutreino está confirmado."
+  robots="noindex, nofollow"
+  navCta={false}
+>
+  <main class="h-paid-wrap">
+    <section class="h-paid" data-paid data-state="approved">
+      <div class="h-paid-mark" aria-hidden="true">
+        <svg data-show="approved" viewBox="0 0 48 48"><path class="h-paid-tick" d="M14 24.5l7 7 13-14"/></svg>
+        <svg data-show="pending" viewBox="0 0 48 48" hidden><circle cx="24" cy="24" r="13"/><path d="M24 16.5V24l5 3"/></svg>
+        <svg data-show="rejected" viewBox="0 0 48 48" hidden><path d="M17 17l14 14M31 17 17 31"/></svg>
+      </div>
+
+      <div class="h-paid-head" data-show="approved">
+        <h1 class="h-paid-h1">¡Gracias! Tu pago está <span class="h-grad">confirmado.</span></h1>
+        <p class="h-paid-lead">Tu plan de Tutreino ya está activo. El comprobante te llega por email.</p>
+      </div>
+      <div class="h-paid-head" data-show="pending" hidden>
+        <h1 class="h-paid-h1">Tu pago está <span class="h-grad">en proceso.</span></h1>
+        <p class="h-paid-lead">Cuando se acredite te llega la confirmación por email. No tenés que volver a pagar.</p>
+      </div>
+      <div class="h-paid-head" data-show="rejected" hidden>
+        <h1 class="h-paid-h1">El pago no se completó.</h1>
+        <p class="h-paid-lead">No se hizo ningún cobro. Probá de nuevo con otra tarjeta o escribinos y te ayudamos.</p>
+      </div>
+
+      <dl class="h-paid-receipt">
+        <div class="h-paid-row">
+          <dt>Estado</dt>
+          <dd>
+            <span class="h-paid-pill is-ok" data-show="approved">Aprobado</span>
+            <span class="h-paid-pill is-pending" data-show="pending" hidden>En proceso</span>
+            <span class="h-paid-pill is-risk" data-show="rejected" hidden>No completado</span>
+          </dd>
+        </div>
+        <div class="h-paid-row" data-row="plan" hidden><dt>Plan</dt><dd data-value></dd></div>
+        <div class="h-paid-row" data-row="date" hidden><dt>Fecha</dt><dd data-value></dd></div>
+        <div class="h-paid-row" data-row="id" hidden>
+          <dt>N.º de operación</dt>
+          <dd><span data-value></span><button type="button" class="h-paid-copy" data-copy aria-live="polite">Copiar</button></dd>
+        </div>
+      </dl>
+
+      <div class="h-paid-actions" data-show="approved pending">
+        <a href={PANEL_URL} class="h-paid-btn">
+          Ir a mi panel
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href={waPaid} class="h-paid-btn is-ghost" data-wa target="_blank" rel="noopener noreferrer"><WaGlyph />Escribinos por WhatsApp</a>
+      </div>
+      <div class="h-paid-actions" data-show="rejected" hidden>
+        <a href={waFailed} class="h-paid-btn" data-wa target="_blank" rel="noopener noreferrer"><WaGlyph />Escribinos por WhatsApp</a>
+        <a href="/" class="h-paid-btn is-ghost">Volver al inicio</a>
+      </div>
+    </section>
+
+    <!-- inline and right after the card, so a pending or failed payment never flashes as confirmed -->
+    <script is:inline define:vars={{ waBase }}>
+      (() => {
+        const card = document.querySelector('[data-paid]');
+        const q = new URLSearchParams(location.search);
+
+        const status = (q.get('status') || q.get('collection_status') || '').toLowerCase();
+        const state =
+          ['pending', 'in_process', 'in_mediation'].includes(status) ? 'pending' :
+          ['rejected', 'cancelled', 'canceled', 'failure', 'null'].includes(status) ? 'rejected' :
+          'approved';
+        card.dataset.state = state;
+        // the attribute, not .hidden: the status icons are SVG, which has no hidden property
+        card.querySelectorAll('[data-show]').forEach((el) => { el.toggleAttribute('hidden', !el.dataset.show.split(' ').includes(state)); });
+        document.title = { approved: 'Pago confirmado', pending: 'Pago en proceso', rejected: 'Pago no completado' }[state] + ' — Tutreino';
+
+        // only plain ids and known plans make it onto the page
+        const clean = (v) => (v && v !== 'null' && /^[\w-]{1,64}$/.test(v) ? v : '');
+        const id = clean(q.get('payment_id')) || clean(q.get('collection_id')) || clean(q.get('preapproval_id'));
+        const plan = { starter: 'Starter', pro: 'Pro', elite: 'Elite' }[(q.get('plan') || '').toLowerCase()] || '';
+        const date = new Intl.DateTimeFormat('es-UY', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+
+        const fill = (name, text) => {
+          const row = card.querySelector(`[data-row="${name}"]`);
+          if (!text) return;
+          row.querySelector('[data-value]').textContent = text;
+          row.hidden = false;
+        };
+        fill('plan', plan);
+        fill('date', date);
+        fill('id', id);
+
+        const planName = plan ? `mi plan ${plan} de Tutreino` : 'mi plan de Tutreino';
+        const msg = {
+          approved: `Hola, acabo de pagar ${planName}.`,
+          pending: `Hola, pagué ${planName} y figura en proceso.`,
+          rejected: `Hola, intenté pagar ${planName} y el pago no se completó.`,
+        }[state] + (id ? ` Número de operación: ${id}.` : '');
+        card.querySelectorAll('[data-wa]').forEach((a) => { a.href = waBase + encodeURIComponent(msg); });
+
+        const copy = card.querySelector('[data-copy]');
+        let reset;
+        copy.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(id);
+            copy.textContent = 'Copiado';
+            copy.classList.add('is-done');
+            clearTimeout(reset);
+            reset = setTimeout(() => { copy.textContent = 'Copiar'; copy.classList.remove('is-done'); }, 2000);
+          } catch {
+            // clipboard blocked: select the number so it can be copied by hand
+            getSelection().selectAllChildren(card.querySelector('[data-row="id"] [data-value]'));
+          }
+        });
+      })();
+    </script>
+  </main>
+</SiteLayout>
+
+<style is:global>
+/* the card has its own WhatsApp button, so the floating one would only cover it on phones */
+.h-root:has(.h-paid) .h-wa-fab { display: none; }
+
+.h-paid-wrap {
+  position: relative; z-index: 1;
+  min-height: calc(100vh - 61px);
+  display: flex; align-items: center; justify-content: center;
+  /* vh, so the whole card, buttons included, fits on a 1280×800 laptop */
+  padding: clamp(24px, 5vh, 72px) clamp(16px, 4vw, 48px);
+  background: var(--bg-2);
+}
+.h-paid {
+  width: 100%; max-width: 560px;
+  padding: clamp(32px, 5vw, 48px) clamp(20px, 5vw, 48px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 28px 60px -40px rgba(11, 18, 32, .4);
+  text-align: center;
+}
+.h-paid [hidden] { display: none !important; }
+
+/* status mark: green check, yellow clock, red cross */
+.h-paid-mark {
+  --mark: var(--ok); --mark-soft: var(--ok-soft);
+  width: 76px; height: 76px; margin: 0 auto 24px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--mark-soft); color: var(--mark);
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--mark-soft) 45%, transparent);
+  animation: hPaidPop .55s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+[data-state="pending"] .h-paid-mark { --mark: var(--pending); --mark-soft: var(--pending-soft); }
+[data-state="rejected"] .h-paid-mark { --mark: var(--risk); --mark-soft: var(--risk-soft); }
+.h-paid-mark svg {
+  width: 42px; height: 42px;
+  fill: none; stroke: currentColor; stroke-width: 4.2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.h-paid-tick { stroke-dasharray: 30; stroke-dashoffset: 30; animation: hPaidDraw .45s .32s cubic-bezier(.65, 0, .35, 1) forwards; }
+
+.h-paid-h1 {
+  font-family: var(--f-head); font-weight: 800;
+  font-size: var(--t-h2-quiet); line-height: 1.02; letter-spacing: -.035em;
+  margin: 0 0 14px; color: var(--ink);
+}
+.h-paid-lead {
+  max-width: 420px; margin: 0 auto;
+  font-size: clamp(16px, 1.4vw, 18px); line-height: 1.6; color: var(--ink-2);
+}
+
+/* receipt */
+.h-paid-receipt {
+  margin: 28px 0 0; padding: 2px 20px;
+  background: var(--bg-2); border-radius: 14px;
+  text-align: left;
+}
+/* wraps, so a value too wide for the row (the operation number on phones) drops whole to its own line */
+.h-paid-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px;
+  min-height: 54px; padding: 10px 0;
+  border-top: 1px dashed var(--line-2);
+  font-size: 15px;
+}
+.h-paid-row:first-child { border-top: 0; }
+.h-paid-row dt { color: var(--mute); flex-shrink: 0; }
+.h-paid-row dd {
+  margin: 0 0 0 auto; min-width: 0;
+  display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+  font-weight: 700; color: var(--ink); text-align: right;
+  overflow-wrap: anywhere;
+}
+/* one tap selects the whole number */
+[data-row="id"] [data-value] { -webkit-user-select: all; user-select: all; }
+.h-paid-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 4px 11px; border-radius: 999px;
+  font-size: 14px; font-weight: 700;
+}
+.h-paid-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.h-paid-pill.is-ok { background: var(--ok-soft); color: var(--ok); }
+.h-paid-pill.is-pending { background: var(--pending-soft); color: var(--pending); }
+.h-paid-pill.is-risk { background: var(--risk-soft); color: var(--risk); }
+.h-paid-copy {
+  flex-shrink: 0;
+  padding: 5px 10px; border: 1px solid var(--line-2); border-radius: 8px;
+  background: var(--panel); color: var(--brand-ink);
+  font: 700 13px/1.2 var(--f-text); cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.h-paid-copy:hover { border-color: var(--brand-ink); background: var(--brand-soft); }
+.h-paid-copy.is-done { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+.h-paid-copy:focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 2px; }
+
+/* actions */
+.h-paid-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+.h-paid-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  height: 52px; padding: 0 22px; border-radius: 12px;
+  background: var(--brand-ink); color: #fff; border: 1px solid var(--brand-ink);
+  font-weight: 700; font-size: 16px; text-decoration: none;
+  transition: background .18s ease, border-color .18s ease;
+}
+.h-paid-btn:hover { background: var(--brand-deep); border-color: var(--brand-deep); }
+.h-paid-btn svg:not(.wa-glyph) { width: 18px; height: 18px; transition: transform .18s ease; }
+.h-paid-btn:hover svg:not(.wa-glyph) { transform: translateX(3px); }
+.h-paid-btn.is-ghost { background: var(--panel); color: var(--ink); border-color: var(--line-2); }
+.h-paid-btn.is-ghost:hover { background: var(--panel-2); border-color: var(--brand-ink); }
+.h-paid-btn.is-ghost .wa-glyph { color: var(--wa); }
+
+/* entrance */
+.h-paid > :not(.h-paid-mark) { animation: hPaidUp .55s cubic-bezier(.22, 1, .36, 1) both; }
+.h-paid > .h-paid-head { animation-delay: .12s; }
+.h-paid > .h-paid-receipt { animation-delay: .2s; }
+.h-paid > .h-paid-actions { animation-delay: .28s; }
+@keyframes hPaidPop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+@keyframes hPaidDraw { to { stroke-dashoffset: 0; } }
+@keyframes hPaidUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 480px) {
+  .h-paid-wrap { align-items: flex-start; padding: 24px 14px 48px; }
+  .h-paid { border-radius: 20px; }
+  .h-paid-mark { width: 68px; height: 68px; margin-bottom: 22px; }
+  .h-paid-mark svg { width: 38px; height: 38px; }
+  .h-paid-receipt { padding: 2px 16px; }
+  .h-paid-actions { flex-direction: column; }
+  .h-paid-btn { width: 100%; }
+}
+</style>
