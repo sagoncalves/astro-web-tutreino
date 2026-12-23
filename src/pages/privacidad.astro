@@ -37,7 +37,7 @@ const metaData = createPageMeta('/privacidad', {
         <section class="h-legal-section">
           <h2>Información que recopilamos</h2>
           <p>Recopilamos datos personales durante el registro, incluyendo nombre, correo electrónico, número de teléfono y detalles de uso de la plataforma. También recopilamos los datos de socios que se ingresan para la gestión de membresías, reservas, pagos y seguimiento de progreso: tus rutinas, los entrenamientos que registrás, tus marcas y las mediciones que carga tu gimnasio.</p>
-          <p>Según lo que uses, también tratamos datos de salud y actividad física de Health Connect o de Apple Health, tu ubicación, tu rostro (para entrar al gimnasio o marcar la asistencia) y las fotos que sacás con la cámara. Lo explicamos en las secciones siguientes.</p>
+          <p>Según lo que uses, también tratamos datos de salud y actividad física de Health Connect, de Apple Health o de Garmin, tu ubicación, tu rostro (para entrar al gimnasio o marcar la asistencia) y las fotos que sacás con la cámara. Lo explicamos en las secciones siguientes.</p>
         </section>
 
         <section class="h-legal-section" id="salud">
@@ -76,7 +76,42 @@ const metaData = createPageMeta('/privacidad', {
             <li>En Perfil › Preferencias, al apagar «Traer peso, pasos y pulso» podés elegir «Borrarlo»: borra de tu cuenta los pesos traídos de Health Connect o Apple Health y el pulso y las calorías de tus entrenamientos.</li>
             <li>Al apagar «Guardar mis entrenamientos y mi peso» podés elegir «Borrarlo»: borra de Health Connect o Apple Health los entrenamientos y los pesos que la app guardó ahí.</li>
             <li>Tus pasos y las calorías del día no hay que borrarlos: nunca los guardamos.</li>
-            <li>Si borrás tu cuenta (<a href="/delete-account">Borrar cuenta</a>), borramos también todos estos datos, junto con el resto de tus datos personales.</li>
+            <li>Si eliminás tu cuenta (en la app, Perfil › Eliminar mi cuenta, o en <a href="/delete-account">Borrar cuenta</a>), se borran también todos estos datos, junto con el resto de tus datos, salvo tus pagos y facturas, que el gimnasio tiene que guardar por ley.</li>
+          </ul>
+        </section>
+
+        <section class="h-legal-section" id="garmin">
+          <h2>Garmin</h2>
+          <p>Si la app de tu gimnasio tiene la conexión con Garmin, podés conectar tu cuenta de Garmin Connect en Perfil › Preferencias. Es opcional. Quien recibe esos datos es Tutreino, para mostrártelos en la app: por eso en la pantalla de Garmin vas a ver el nombre Tutreino, aunque uses la app de tu gimnasio. Ahí ves qué compartís antes de aceptar.</p>
+
+          <h3>Lo que recibimos de Garmin</h3>
+          <ul>
+            <li><strong>Tus carreras.</strong> Las que graba tu reloj desde que conectás tu cuenta (nada de antes): distancia, tiempo, ritmo, vueltas, el recorrido en el mapa, tu pulso promedio y máximo, y las calorías. Completan la carrera de tu rutina de ese día o quedan en tus carreras.</li>
+            <li><strong>Tus entrenamientos de fuerza grabados con el reloj.</strong> Los ejercicios, las series, las repeticiones y los kilos, tu pulso promedio y máximo, y las calorías, para completar el entrenamiento de ese día.</li>
+          </ul>
+          <p>Las demás actividades (por ejemplo, ciclismo o natación) no las guardamos. Tampoco guardamos tu pulso segundo a segundo ni los archivos de tus actividades: los leemos en nuestros servidores y nos quedamos solo con lo de arriba.</p>
+
+          <h3>Lo que le mandamos a Garmin</h3>
+          <p>Las carreras de tu rutina y, más adelante, tus días de fuerza, con tus ritmos y tus kilos, para que aparezcan en el calendario de Garmin Connect y los sigas paso a paso en el reloj. Lo que Garmin hace con ellos se rige por la <a href="https://www.garmin.com/es-ES/privacy/connect/" target="_blank" rel="noopener noreferrer">política de privacidad de Garmin Connect</a>.</p>
+
+          <h3>Quién los ve</h3>
+          <ul>
+            <li>Vos y el personal de tu gimnasio (por ejemplo, quien te entrena), que ve los resultados de tus carreras, su recorrido sin los primeros ni los últimos 200 metros, y el resumen de pulso y calorías de tus entrenamientos, para ajustar tu rutina. Te lo avisamos antes de que conectes tu cuenta.</li>
+            <li>Si tu gimnasio tiene un ranking que suma kilómetros, tus carreras de Garmin suman en él.</li>
+            <li>Las personas de Tutreino no acceden a estos datos, salvo que nos pidas ayuda con tu cuenta, por seguridad o porque la ley lo exija.</li>
+          </ul>
+
+          <h3>Cómo los cuidamos</h3>
+          <ul>
+            <li>Se guardan en los servidores de Google Firebase (Google Cloud), en Estados Unidos. Viajan cifrados (HTTPS) y se guardan cifrados. Las claves que nos da Garmin para leer tus datos solo las usa nuestro servidor.</li>
+            <li>No los usamos para publicidad, no los vendemos, no los compartimos con ninguna empresa aparte de tu gimnasio y no los pasamos a servicios de inteligencia artificial.</li>
+          </ul>
+
+          <h3>Cómo desconectar y borrarlos</h3>
+          <ul>
+            <li>En Perfil › Preferencias, «Desconectar Garmin»: le avisamos a Garmin, dejamos de recibir tus datos y borramos las claves. Ahí podés elegir también borrar lo que vino de Garmin.</li>
+            <li>Si quitás el permiso desde Garmin Connect, también dejamos de recibir tus datos y borramos las claves, y en la app podés borrar lo que vino de Garmin.</li>
+            <li>Si eliminás tu cuenta (<a href="/delete-account">Borrar cuenta</a>), desconectamos Garmin y borramos lo que vino de ahí.</li>
           </ul>
         </section>
 
@@ -137,7 +172,7 @@ const metaData = createPageMeta('/privacidad', {
 
         <section class="h-legal-section">
           <h2>Retención de datos</h2>
-          <p>Conservamos la información personal el tiempo necesario para los fines indicados. Para cuentas inactivas, eliminamos automáticamente todos los datos personales a los 90 días sin interacción con la plataforma, salvo que la ley exija un período mayor.</p>
+          <p>Guardamos tus datos mientras tengas cuenta, aunque dejes de ir al gimnasio. Si eliminás tu cuenta (<a href="/delete-account">Borrar cuenta</a>), se borran en el momento, salvo tus pagos y facturas, que el gimnasio tiene que guardar el tiempo que le exige la ley.</p>
         </section>
 
         <section class="h-legal-section">
