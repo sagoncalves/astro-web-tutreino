@@ -25,6 +25,22 @@ export const WA = {
   demo: waLink('Hola, quiero agendar una demo de Tutreino para mi gimnasio.'),
 } as const;
 
+/** Price per month of each plan, by currency and billing period (anual = the yearly payment split in 12) */
+const PLAN_PRICES = {
+  starter: { uyu: { mensual: '1.600', anual: '1.467' }, usd: { mensual: '40', anual: '37' } },
+  pro: { uyu: { mensual: '2.600', anual: '2.383' }, usd: { mensual: '65', anual: '60' } },
+  elite: { uyu: { mensual: '5.000', anual: '4.583' }, usd: { mensual: '125', anual: '115' } },
+} as const;
+
+/** What the HTML ships with: monthly, in pesos */
+export const basePrice = (plan: keyof typeof PLAN_PRICES) => PLAN_PRICES[plan].uyu.mensual;
+
+/** Spread on the element that holds a price: the homepage script swaps its text when the currency or the period changes */
+export const priceAttrs = (plan: keyof typeof PLAN_PRICES) => {
+  const { uyu, usd } = PLAN_PRICES[plan];
+  return { 'data-uyu-mensual': uyu.mensual, 'data-uyu-anual': uyu.anual, 'data-usd-mensual': usd.mensual, 'data-usd-anual': usd.anual };
+};
+
 export interface PageMeta {
   title: string;
   description?: string;

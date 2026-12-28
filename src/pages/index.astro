@@ -7,7 +7,9 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import WaGlyph from '../components/WaGlyph.astro';
 import AppPreview from '../components/AppPreview.astro';
-import { createPageMeta, PAGE_META, WA, waLink } from '../utils/meta';
+import { LANDINGS } from '../data/landings';
+import '../styles/sections.css';
+import { basePrice, createPageMeta, PAGE_META, priceAttrs, WA, waLink } from '../utils/meta';
 const metaData = createPageMeta('/', PAGE_META.home);
 const trialStarter = waLink('Hola, quiero probar el plan Starter de Tutreino 30 días gratis.');
 const trialPro = waLink('Hola, quiero probar el plan Pro de Tutreino 30 días gratis.');
@@ -16,12 +18,13 @@ const trialElite = waLink('Hola, quiero probar el plan Elite de Tutreino, con el
 const trialStarterUsd = waLink('Hola, quiero probar el plan Starter de Tutreino 30 días gratis. Vi el precio en dólares.');
 const trialProUsd = waLink('Hola, quiero probar el plan Pro de Tutreino 30 días gratis. Vi el precio en dólares.');
 const trialEliteUsd = waLink('Hola, quiero probar el plan Elite de Tutreino, con el CRM de WhatsApp, 30 días gratis. Vi el precio en dólares.');
+const demoMigration = waLink('Hola, ya uso otro sistema en mi gimnasio y quiero ver en una demo qué puedo pasar a Tutreino.');
 
 // Single source for the visible FAQ and its FAQPage JSON-LD, so they can't drift apart
 const faqs = [
   { q: '¿Qué es Tutreino exactamente?', a: 'Es un sistema de gestión para gimnasios y entrenadores personales, disponible como SaaS en app.tutreino.com. Incluye un panel administrativo para tu equipo y una app propia donde tus socios reservan clases, pagan, siguen su rutina y registran su progreso.' },
   { q: '¿Sirve para gimnasios con varias sucursales?', a: 'Sí. Podés gestionar múltiples sedes desde una sola cuenta: agenda, staff, socios y métricas separados por sucursal, con visión consolidada para los administradores generales.' },
-  { q: '¿Qué es el white label del plan Pro?', a: 'En el plan Pro, adentro de la app tus socios ven tu logo, tus colores y tu nombre. En las tiendas, la app se publica a nombre de Tutreino. Ideal para gimnasios grandes que quieren su propia identidad.' },
+  { q: '¿Qué es el white label del plan Pro?', a: 'En el plan Pro, adentro de la app tus socios ven tu logo, tus colores y tu nombre. En las tiendas aparece con tu nombre y tu logo, y como desarrollador figuramos nosotros. Ideal para gimnasios grandes que quieren su propia identidad.' },
   { q: '¿Qué incluye el CRM de WhatsApp del plan Elite?', a: 'Conectamos el WhatsApp Business de tu gimnasio a Tutreino. Un asistente con IA responde a quien escribe, le cuenta tus planes y horarios y lo anota como interesado. Tu equipo sigue cada conversación desde el panel hasta que se inscribe, le escribe a socios que vencen o dejaron de venir, y manda mensajes a grupos con plantillas aprobadas por Meta.' },
   { q: '¿Cómo funcionan las rutinas con inteligencia artificial?', a: 'El sistema genera rutinas personalizadas según el objetivo, nivel y progreso de cada socio, y las periodiza automáticamente semana a semana. El entrenador puede ajustarlas, combinarlas con su criterio o publicarlas tal cual.' },
   { q: '¿Qué pueden hacer los socios desde su app?', a: 'Reservar clases, pagar membresías (incluyendo pagos recurrentes y por transferencia), ver y seguir su rutina, registrar su progreso y completar formularios de intake, lesiones y satisfacción.' },
@@ -116,7 +119,8 @@ const showTestimonials = false;
         <h1 class="h-h1">Tu app.<br/><span class="h-accent">Tu marca.</span></h1>
         <p class="h-hero-sub">Tus socios reservan, pagan y ven su rutina desde una app que dice <b>tu nombre</b>, con <b>tu logo</b> y <b>tus colores</b>. Vos manejás todo desde un solo panel.</p>
         <div class="h-hero-ctas">
-          <a href={WA.trial} class="h-btn" target="_blank" rel="noopener noreferrer"><WaGlyph />Probar 30 días gratis</a>
+          <a href={WA.trial} class="h-btn" data-lugar="portada" data-intencion="prueba" target="_blank" rel="noopener noreferrer"><WaGlyph />Probar 30 días gratis</a>
+          <a href={WA.demo} class="h-btn h-hero-demo" data-lugar="portada" data-intencion="demo" target="_blank" rel="noopener noreferrer"><WaGlyph />Pedir una demo</a>
           <a href="#tu-app" class="h-link">Mirá tu app con tu logo <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -190,7 +194,7 @@ const showTestimonials = false;
           </button>
         </div>
         <div class="h-video-cta">
-          <a href={WA.trial} class="h-btn h-btn-light" target="_blank" rel="noopener noreferrer"><WaGlyph />Probar 30 días gratis</a>
+          <a href={WA.trial} data-lugar="video" data-intencion="prueba" class="h-btn h-btn-light" target="_blank" rel="noopener noreferrer"><WaGlyph />Probar 30 días gratis</a>
           <p class="h-video-note">Sin tarjeta. Cancelás cuando quieras.</p>
         </div>
       </div>
@@ -439,6 +443,10 @@ const showTestimonials = false;
             </div>
           </li>
         </ol>
+        <div class="h-flow-more">
+          <p><b>¿Ya usás otro sistema?</b> En la demo vemos qué datos se pueden traer y qué hacer con las reservas que ya tenés.</p>
+          <a href={demoMigration} class="h-link" data-lugar="puesta-en-marcha" data-intencion="demo" target="_blank" rel="noopener noreferrer">Pedir una demo</a>
+        </div>
       </div>
     </section>
 
@@ -472,7 +480,7 @@ const showTestimonials = false;
     <section class="h-section" id="precios">
       <div class="h-wrap">
         <div class="h-head h-head-center">
-          <h2 class="h-h2">Pagás menos que un día de staff.</h2>
+          <h2 class="h-h2">Desde <span class="h-nowrap"><span data-cur>UYU</span> <span {...priceAttrs('starter')}>{basePrice('starter')}</span></span> por mes.</h2>
           <p class="h-sub">Sin permanencia. Cancelás cuando querés. Soporte en español.</p>
         </div>
 
@@ -489,8 +497,8 @@ const showTestimonials = false;
               <p class="h-vprice-tag">Para empezar</p>
             </div>
             <div class="h-vprice-amount">
-              <span class="h-cur">UYU</span>
-              <span class="h-amt" data-uyu-mensual="1.600" data-uyu-anual="1.467" data-usd-mensual="40" data-usd-anual="37">1.600</span>
+              <span class="h-cur" data-cur>UYU</span>
+              <span class="h-amt" {...priceAttrs('starter')}>{basePrice('starter')}</span>
               <span class="h-per">/ mes</span>
             </div>
             <p class="h-vprice-anual" data-uyu="Facturado anual · UYU 17.600/año" data-usd="Facturado anual · US$ 440/año" hidden>Facturado anual · UYU 17.600/año</p>
@@ -501,7 +509,7 @@ const showTestimonials = false;
               <li>Pagos recurrentes y por transferencia</li>
               <li>App para socios (marca Tutreino)</li>
             </ul>
-            <a href={trialStarter} data-uyu-href={trialStarter} data-usd-href={trialStarterUsd} class="h-vprice-cta" target="_blank" rel="noopener noreferrer"><WaGlyph />Probar 30 días gratis</a>
+            <a href={trialStarter} data-uyu-href={trialStarter} data-usd-href={trialStarterUsd} data-lugar="precios" data-intencion="prueba" data-plan="starter" class="h-vprice-cta" target="_blank" rel="noopener noreferrer"><WaGlyph />Probar 30 días gratis</a>
           </article>
 
           <article class="h-vprice h-vprice-featured">
@@ -510,14 +518,14 @@ const showTestimonials = false;
               <p class="h-vprice-tag">Para crecer</p>
             </div>
             <div class="h-vprice-amount">
-              <span class="h-cur">UYU</span>
-              <span class="h-amt" data-uyu-mensual="2.600" data-uyu-anual="2.383" data-usd-mensual="65" data-usd-anual="60">2.600</span>
+              <span class="h-cur" data-cur>UYU</span>
+              <span class="h-amt" {...priceAttrs('pro')}>{basePrice('pro')}</span>
               <span class="h-per">/ mes</span>
             </div>
             <p class="h-vprice-anual" data-uyu="Facturado anual · UYU 28.600/año" data-usd="Facturado anual · US$ 715/año" hidden>Facturado anual · UYU 28.600/año</p>
             <ul>
               <li>Socios ilimitados</li>
-              <li>Varias sucursales</li>
+              <li><a href={LANDINGS.sedes.path}>Gestión de varias sucursales</a></li>
               <li>App personalizada (tu marca, tu logo)</li>
               <li>Rutinas con IA y periodización automática</li>
               <li>Predicción de bajas y métricas avanzadas</li>
@@ -525,7 +533,7 @@ const showTestimonials = false;
               <li>Seguimiento de lesiones, progreso y formularios</li>
               <li>Soporte prioritario</li>
             </ul>
-            <a href={trialPro} data-uyu-href={trialPro} data-usd-href={trialProUsd} class="h-vprice-cta primary" target="_blank" rel="noopener noreferrer"><WaGlyph />Probar 30 días gratis</a>
+            <a href={trialPro} data-uyu-href={trialPro} data-usd-href={trialProUsd} data-lugar="precios" data-intencion="prueba" data-plan="pro" class="h-vprice-cta primary" target="_blank" rel="noopener noreferrer"><WaGlyph />Probar 30 días gratis</a>
           </article>
 
           <article class="h-vprice h-vprice-elite">
@@ -534,8 +542,8 @@ const showTestimonials = false;
               <p class="h-vprice-tag"><WaGlyph />Pro + CRM de WhatsApp</p>
             </div>
             <div class="h-vprice-amount">
-              <span class="h-cur">UYU</span>
-              <span class="h-amt" data-uyu-mensual="5.000" data-uyu-anual="4.583" data-usd-mensual="125" data-usd-anual="115">5.000</span>
+              <span class="h-cur" data-cur>UYU</span>
+              <span class="h-amt" {...priceAttrs('elite')}>{basePrice('elite')}</span>
               <span class="h-per">/ mes</span>
             </div>
             <p class="h-vprice-anual" data-uyu="Facturado anual · UYU 55.000/año" data-usd="Facturado anual · US$ 1.375/año" hidden>Facturado anual · UYU 55.000/año</p>
@@ -547,7 +555,7 @@ const showTestimonials = false;
               <li>Mensajes a grupos por WhatsApp</li>
               <li>Tareas automáticas para tu equipo</li>
             </ul>
-            <a href={trialElite} data-uyu-href={trialElite} data-usd-href={trialEliteUsd} class="h-vprice-cta" target="_blank" rel="noopener noreferrer"><WaGlyph />Probar 30 días gratis</a>
+            <a href={trialElite} data-uyu-href={trialElite} data-usd-href={trialEliteUsd} data-lugar="precios" data-intencion="prueba" data-plan="elite" class="h-vprice-cta" target="_blank" rel="noopener noreferrer"><WaGlyph />Probar 30 días gratis</a>
           </article>
         </div>
 
@@ -572,8 +580,9 @@ const showTestimonials = false;
 
             const render = () => {
               const usd = currency === 'usd';
-              section.querySelectorAll('.h-cur').forEach((el) => { el.textContent = usd ? 'US$' : 'UYU'; });
-              section.querySelectorAll('.h-amt').forEach((el) => { el.textContent = el.getAttribute(`data-${currency}-${bill}`); });
+              // the simulator above shows the Pro price too, so these two look at the whole page
+              document.querySelectorAll('[data-cur]').forEach((el) => { el.textContent = usd ? 'US$' : 'UYU'; });
+              document.querySelectorAll('[data-uyu-mensual]').forEach((el) => { el.textContent = el.getAttribute(`data-${currency}-${bill}`); });
               section.querySelectorAll('.h-vprice-anual').forEach((el) => {
                 el.textContent = el.getAttribute(`data-${currency}`);
                 el.hidden = bill !== 'anual';
@@ -610,9 +619,9 @@ const showTestimonials = false;
         <div class="h-enterprise">
           <div class="h-ent-copy">
             <h3>¿Cadena con varias sucursales?</h3>
-            <p>Para franquicias y gimnasios grandes armamos un plan a medida: onboarding dedicado, migración de tus datos y soporte prioritario. Te mostramos todo en una demo.</p>
+            <p>Para franquicias y gimnasios grandes armamos un plan a medida: onboarding dedicado, migración de tus datos y soporte prioritario. Te mostramos todo en una demo. Conocé la <a href={LANDINGS.sedes.path}>gestión de varias sucursales</a>.</p>
           </div>
-          <a href={WA.demo} class="h-ent-cta" target="_blank" rel="noopener noreferrer"><WaGlyph />Agendá una demo</a>
+          <a href={WA.demo} data-lugar="cadenas" data-intencion="demo" class="h-ent-cta" target="_blank" rel="noopener noreferrer"><WaGlyph />Agendá una demo</a>
         </div>
 
         <!-- risk reversal -->
@@ -651,7 +660,7 @@ const showTestimonials = false;
       <div class="h-final">
         <h2 class="h-final-h">Empezá hoy.<br/><span>Tus socios lo notan mañana.</span></h2>
         <p class="h-final-sub">30 días sin tarjeta · Setup asistido · Soporte en español</p>
-        <a href={WA.trial} class="h-btn h-btn-light" target="_blank" rel="noopener noreferrer"><WaGlyph />Probar 30 días gratis</a>
+        <a href={WA.trial} data-lugar="cierre" data-intencion="prueba" class="h-btn h-btn-light" target="_blank" rel="noopener noreferrer"><WaGlyph />Probar 30 días gratis</a>
       </div>
     </section>
 
@@ -692,39 +701,6 @@ const showTestimonials = false;
 </SiteLayout>
 
 <style is:global>
-/* ── page frame ───────────────────────────────────── */
-.h-wrap { max-width: 1280px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 48px); }
-.h-section { position: relative; padding-block: clamp(64px, 8vw, 104px); }
-.h-chalk { background: var(--bg-2); }
-
-.h-head { max-width: 760px; margin-bottom: clamp(36px, 5vw, 56px); }
-.h-head-center { margin-inline: auto; text-align: center; }
-.h-kicker { margin: 0 0 12px; font-size: 16px; font-weight: 700; color: var(--brand-ink); }
-.h-h2 { font-family: var(--f-head); font-weight: 800; font-size: var(--t-h2); line-height: 1; letter-spacing: -.035em; margin: 0; color: var(--ink); max-width: 18ch; }
-.h-h2-quiet { font-size: var(--t-h2-quiet); line-height: 1.04; max-width: 22ch; }
-.h-head-center .h-h2 { margin-inline: auto; }
-.h-sub { margin: 18px 0 0; color: var(--ink-2); font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; max-width: 580px; }
-.h-head-center .h-sub { margin-inline: auto; }
-
-/* ── buttons ──────────────────────────────────────── */
-.h-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 54px; padding: 0 26px; border-radius: 12px;
-  background: var(--brand-ink); color: #fff;
-  text-decoration: none; font-weight: 700; font-size: 17px;
-  transition: background .18s ease;
-}
-.h-btn:hover { background: var(--brand-deep); }
-.h-btn .wa-glyph { width: 20px; height: 20px; }
-.h-btn-light { background: #fff; color: var(--brand-ink); }
-.h-btn-light:hover { background: var(--brand-soft); }
-.h-link {
-  font-weight: 700; font-size: 17px; color: var(--ink);
-  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;
-  text-decoration-color: var(--line-2); transition: text-decoration-color .18s ease;
-}
-.h-link:hover { text-decoration-color: var(--brand-ink); }
-
 /* ── hero ─────────────────────────────────────────── */
 /* centered, big type over a big fan; the top padding and --t-hero follow the screen
    height so shorter laptops still see the phones. Below 761px it turns into a left-aligned stack */
@@ -738,6 +714,8 @@ const showTestimonials = false;
 .h-hero .h-hero-sub { text-wrap: balance; }
 .h-hero-sub b { color: var(--ink); white-space: nowrap; }
 .h-hero-ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 28px; margin-top: 26px; }
+/* phones only: on desktop the floating WhatsApp button already asks for a demo */
+.h-hero-ctas .h-hero-demo { display: none; }
 .h-proof { background: #fff; border-top: 1px solid var(--line); }
 .h-proof p { margin: 0 auto; padding-block: 20px; font-size: 15.5px; color: var(--ink-2); }
 .h-proof b { color: var(--ink); }
@@ -778,8 +756,11 @@ const showTestimonials = false;
   .h-hero-sub { margin: 16px 0 0; max-width: 30em; font-size: 17px; }
   .h-hero .h-hero-sub { text-wrap: pretty; }
   .h-hero-sub b { white-space: normal; }
-  .h-hero-ctas { margin-top: 24px; }
+  .h-hero-ctas { margin-top: 24px; gap: 10px; }
   .h-hero-ctas .h-btn { flex: 1 1 100%; }
+  .h-hero-ctas .h-hero-demo { display: inline-flex; background: #fff; color: var(--ink); border: 1.5px solid var(--line-2); }
+  .h-hero-ctas .h-hero-demo:hover { background: var(--brand-soft); }
+  .h-hero-demo .wa-glyph { color: var(--wa); }
   /* on a phone, scrolling is already the way down */
   .h-hero-ctas .h-link { display: none; }
   .h-proof { order: 1; background: none; border-top: 0; }
@@ -829,68 +810,6 @@ const showTestimonials = false;
   .h-video-cta { justify-content: flex-start; }
   .h-video-cta .h-btn { flex: 1 1 100%; }
 }
-
-/* ── feature blocks ───────────────────────────────── */
-.h-feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
-.h-feat + .h-feat { margin-top: clamp(64px, 9vw, 112px); }
-.h-feat.reverse .h-feat-copy { order: 2; }
-@media(max-width:840px) {
-  .h-feat { grid-template-columns: 1fr; gap: 32px; }
-  .h-feat.reverse .h-feat-copy { order: 0; }
-}
-.h-feat-copy { min-width: 0; }
-.h-feat-h { font-family: var(--f-head); font-weight: 800; font-size: clamp(28px, 3vw, 36px); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 16px; color: var(--ink); max-width: 16ch; }
-.h-feat-lead { color: var(--ink-2); font-size: 17px; margin: 0 0 24px; max-width: 46ch; }
-.h-feat-pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-.h-feat-pts li { display: flex; gap: 12px; align-items: flex-start; color: var(--ink-2); font-size: 16px; line-height: 1.5; }
-.h-feat-pts b { color: var(--ink); }
-.h-feat-pts svg { width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; padding: 4px; border-radius: 50%; color: var(--brand-ink); background: var(--brand-soft); }
-
-.h-paym { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
-.h-paym-h { margin: 0 0 14px; font-size: 15px; font-weight: 700; color: var(--ink); }
-.h-paym-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; }
-.h-paym-list li { display: flex; gap: 10px; align-items: flex-start; }
-.h-paym-list svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; color: var(--brand-ink); }
-.h-paym-list span { display: grid; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
-.h-paym-list b { font-size: 15px; color: var(--ink); }
-@media(max-width:480px) { .h-paym-list { grid-template-columns: 1fr; } }
-
-/* ── dashboard mockups ────────────────────────────── */
-.h-feat-vis { display: flex; justify-content: center; min-width: 0; }
-.h-screen-body {
-  width: 100%; max-width: 480px; padding: 16px; display: grid; gap: 10px;
-  background: #fff; border: 1px solid var(--line); border-radius: 18px;
-  box-shadow: 0 30px 60px -32px rgba(11,18,32,.3), 0 2px 8px rgba(11,18,32,.05);
-}
-.h-stat-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
-.h-stat { background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 4px; }
-.h-stat-lbl { font-size: 12.5px; font-weight: 700; color: var(--mute); }
-.h-stat-val { font-family: var(--f-head); font-weight: 800; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
-.h-stat-val small { font-size: .55em; color: var(--mute); margin-left: 2px; }
-.h-stat-trend { font-size: 12.5px; font-weight: 700; color: var(--mute); }
-.h-stat-trend.up { color: var(--ok); }
-.h-pay-list, .h-risk { display: grid; gap: 6px; }
-.h-pay, .h-risk-row { display: flex; align-items: center; gap: 11px; background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 9px 12px; }
-.h-pay-av { width: 32px; height: 32px; border-radius: 9px; background: var(--brand-soft); color: var(--brand-ink); font-size: 12px; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; }
-.h-pay-body { flex: 1; min-width: 0; display: grid; gap: 1px; }
-.h-pay-body b { font-size: 14px; color: var(--ink); }
-.h-pay-body small { font-size: 12.5px; color: var(--mute); }
-.h-pay-amt { font-size: 13.5px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.h-pay-amt.ok { color: var(--ok); }
-.h-pay-amt.wait { color: var(--pending); }
-.h-alert { background: var(--risk-soft); border: 1px solid color-mix(in srgb, var(--plate-red) 28%, var(--line)); border-radius: 12px; padding: 14px; }
-.h-alert-head { display: flex; align-items: center; gap: 9px; }
-.h-alert-head b { font-size: 15px; color: var(--ink); }
-.h-alert p { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
-.h-alert-pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--plate-red); flex-shrink: 0; animation: halertpulse 1.6s ease-out infinite; }
-@keyframes halertpulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--plate-red) 45%, transparent); } 100% { box-shadow: 0 0 0 7px transparent; } }
-.h-risk-tag { font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
-.h-risk-tag.hi { color: var(--risk); background: var(--risk-soft); }
-.h-risk-tag.md { color: var(--pending); background: var(--pending-soft); }
-.h-ai-chip { display: flex; align-items: center; gap: 10px; background: var(--brand-soft); border-radius: 11px; padding: 11px 13px; font-size: 14px; color: var(--ink-2); }
-.h-ai-chip b { color: var(--brand-ink); }
-.h-ai-chip svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--brand-ink); }
-@media(max-width:760px) { .h-stat-row { grid-template-columns: 1fr; } }
 
 /* ── member journey: the member app, screen by screen ── */
 .h-journey { --gym: #1d4ed8; --gym-soft: #dbeafe; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 44px); }
@@ -972,6 +891,11 @@ const showTestimonials = false;
 .h-flow-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .h-flow-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--ink-2); background: var(--bg-2); padding: 6px 12px; border-radius: 999px; }
 .h-flow-tag.success { color: var(--ok); background: var(--ok-soft); }
+/* starts where the step cards start: the number column plus its gap */
+.h-flow-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 28px; margin: 24px 0 0 92px; padding: 18px 28px; border: 1px solid var(--line-2); border-radius: 16px; }
+.h-flow-more p { flex: 1 1 300px; margin: 0; max-width: 62ch; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.h-flow-more b { color: var(--ink); }
+.h-flow-more .h-link { padding-block: 9px; }
 @media(max-width:520px) {
   .h-flow { --node: 44px; --col: 52px; gap: 18px; }
   .h-flow li { gap: 12px; }
@@ -979,6 +903,8 @@ const showTestimonials = false;
   .h-flow-card { padding: 20px 18px; border-radius: 14px; }
   .h-flow-card h3 { font-size: 20px; }
   .h-flow-card p { font-size: 15px; }
+  .h-flow-more { margin: 18px 0 0 64px; padding: 18px; border-radius: 14px; }
+  .h-flow-more p { flex-basis: 100%; font-size: 15px; }
 }
 
 /* ── testimonials: one lead quote, then the rest ──── */
@@ -1056,8 +982,11 @@ const showTestimonials = false;
 .h-vprice-elite .h-vprice-tag { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink-2); }
 .h-vprice-elite .h-vprice-tag .wa-glyph { width: 18px; height: 18px; color: var(--wa); }
 .h-vprice li b { color: var(--ink); }
+.h-vprice li a, .h-ent-copy p a { color: var(--brand-ink); text-decoration: underline; text-underline-offset: 3px; }
+.h-vprice li a:hover, .h-ent-copy p a:hover { color: var(--brand-deep); }
 .h-hot { font-family: var(--f-text); font-size: 13px; font-weight: 700; letter-spacing: 0; padding: 3px 10px; border-radius: 999px; background: var(--plate-yellow); color: var(--ink); }
 .h-vprice-amount { display: flex; align-items: baseline; gap: 7px; }
+.h-nowrap { white-space: nowrap; }
 .h-cur, .h-per { font-size: 15px; font-weight: 700; color: var(--ink-2); }
 .h-amt { font-family: var(--f-head); font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -.04em; color: var(--ink); }
 .h-vprice-featured .h-amt { color: var(--brand-ink); }
@@ -1100,30 +1029,16 @@ const showTestimonials = false;
 .h-faq details p { margin: 0; padding: 0 24px 22px; font-size: 16px; color: var(--ink-2); }
 @media(max-width:767px) { .h-faq { grid-template-columns: 1fr; } }
 
-/* ── closing band: the logo blue ──────────────────── */
-.h-final-wrap { padding: 0 clamp(16px, 4vw, 48px) clamp(48px, 6vw, 72px); background: var(--bg-2); }
-.h-final { max-width: 1280px; margin: 0 auto; padding: clamp(56px, 9vw, 112px) clamp(24px, 6vw, 80px); background: var(--brand); border-radius: 28px; text-align: center; }
-.h-final-h { margin: 0; font-family: var(--f-head); font-weight: 800; font-size: var(--t-final); line-height: .95; letter-spacing: -.04em; color: #fff; }
-.h-final-h span { color: var(--ink); }
-.h-final-sub { margin: 22px 0 32px; font-size: clamp(17px, 1.6vw, 20px); font-weight: 700; color: var(--ink); }
-.h-final .h-btn { min-height: 58px; padding: 0 30px; font-size: 18px; }
-.h-final a:focus-visible { outline-color: #fff; }
-
 @media(prefers-reduced-motion: reduce) {
-  .h-alert-pulse { animation: none; }
   .h-video-disc { transition: none; }
 }
 
 /* ── phone polish (≤480px) ────────────────────────── */
 @media(max-width:480px) {
-  .h-section { padding-block: 52px; }
-  .h-head { margin-bottom: 32px; }
   .h-vprice { padding: 26px 22px; border-radius: 18px; }
   .h-amt { font-size: 46px; }
   .h-enterprise { padding: 24px 22px; }
   .h-ent-cta { width: 100%; justify-content: center; }
-  .h-final { border-radius: 22px; }
-  .h-final .h-btn { width: 100%; font-size: 17px; }
   .h-faq summary { padding: 18px 20px; font-size: 16.5px; gap: 12px; }
   .h-faq details p { padding: 0 20px 18px; }
 }

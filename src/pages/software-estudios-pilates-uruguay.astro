@@ -1,0 +1,114 @@
+---
+import LandingLayout from '../layouts/LandingLayout.astro';
+import { LANDINGS, PRICES_UYU } from '../data/landings';
+import { waLink } from '../utils/meta';
+
+const demo = waLink('Hola, tengo un estudio de pilates y quiero ver una demo de Tutreino.');
+const beds = ['Ana', 'Inés', 'Paula', 'Mateo', 'Sofía', null];
+
+const faqs = [
+  {
+    q: '¿Qué pasa si alguien reserva y no viene?',
+    a: 'El pack se descuenta cuando la persona asiste, así que una reserva sin asistencia no gasta la clase. Si en tu estudio esa clase se cobra igual, la descontás a mano desde su ficha y queda anotado.',
+  },
+  {
+    q: '¿Cada persona elige su cama?',
+    a: 'La reserva es por un lugar en la clase. La cama la asignás vos en la sala, como hasta ahora.',
+  },
+  {
+    q: '¿Puedo pasar los packs que ya están empezados?',
+    a: 'Sí. Importás tu planilla de Excel con las clases que le quedan a cada persona y sigue desde ese número.',
+  },
+  {
+    q: '¿Cómo me pagan?',
+    a: `Con tarjeta o débito automático de Mercado Pago, por transferencia con comprobante desde la app, o en el estudio. Si facturás, el e-Ticket sale con el cobro: mirá la <a href="${LANDINGS.factura.path}">facturación electrónica</a>.`,
+  },
+  {
+    q: '¿Cuánto cuesta para un estudio chico?',
+    a: `El plan Starter cuesta $ ${PRICES_UYU.starter} al mes, con una sucursal y hasta 500 socios. Tenés 30 días de prueba sin tarjeta. En la portada podés <a href="/#precios">comparar los planes</a>.`,
+  },
+];
+---
+<LandingLayout
+  page="pilates"
+  h1="Software para estudios de pilates en Uruguay"
+  accent="pilates"
+  lead="Cada persona reserva su lugar desde el celular, el pack se descuenta cuando viene y vos ves quién está anotado antes de que empiece la clase."
+  cta={{ label: 'Pedir una demo para mi estudio', href: demo }}
+  link={{ label: 'Ver los planes', href: '/#precios' }}
+  faqs={faqs}
+  closing={{
+    title: 'Traé los horarios de tu semana.',
+    text: 'En la demo armamos la agenda con tus clases y tus cupos reales.',
+    cta: { label: 'Pedir una demo por WhatsApp', href: demo },
+  }}
+  related={['uruguay', 'factura', 'sedes']}
+>
+  <figure class="lp-vis" slot="visual" role="img" aria-label="Clase de reformer del martes a las 9 con cinco de seis lugares ocupados y uno libre.">
+    <div class="lp-card" aria-hidden="true">
+      <p class="lp-card-h"><b>Reformer</b><span>martes, 9:00</span></p>
+      <div class="lp-beds">
+        {beds.map((name, i) => (
+          <div class:list={['lp-bed', !name && 'free']} style={`--i:${i}`}>
+            <svg viewBox="0 0 80 200">
+              <rect class="f" x="4" y="4" width="72" height="192" rx="10" />
+              {[24, 34, 46, 56].map((x) => <line class="s" x1={x} x2={x} y1="128" y2="182" />)}
+              <rect class="c" x="13" y="44" width="54" height="80" rx="8" />
+              {name && <rect class="p" x="27" y="50" width="26" height="14" rx="5" opacity=".9" />}
+              <line class="s" x1="13" x2="67" y1="184" y2="184" stroke-width="5" />
+              <circle class="s" cx="24" cy="24" r="5" fill="none" /><circle class="s" cx="56" cy="24" r="5" fill="none" />
+            </svg>
+            <span>{name ?? 'Libre'}</span>
+          </div>
+        ))}
+      </div>
+      <p class="lp-room-n"><b>5</b> de 6 lugares reservados</p>
+    </div>
+    <figcaption>Datos de ejemplo.</figcaption>
+  </figure>
+
+  <section class="h-section">
+    <div class="h-wrap lp-split">
+      <h2 class="h-h2">Seis camas, seis lugares por clase</h2>
+      <div class="lp-prose">
+        <p>Definís el cupo de cada clase según las camas que tenés. Cuando se ocupa el último lugar, ese horario deja de ofrecerse para reservar. Si alguien cancela, el lugar queda libre en el momento y otra persona lo puede tomar.</p>
+        <p>Antes de la clase, quien reservó recibe un recordatorio en el celular. Vos tenés la lista de asistencia de cada horario y marcás quién vino.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="h-section h-chalk">
+    <div class="h-wrap h-feat reverse lp-feat">
+      <div class="h-feat-copy lp-prose">
+        <h2 class="h-h2 h-h2-quiet">Packs que se descuentan con cada asistencia</h2>
+        <p>Vendés packs con la cantidad de clases que quieras, y también planes por semana o por mes. La app no deja reservar más clases de las que quedan en el pack.</p>
+        <p>Cada movimiento queda anotado: la compra, la clase que usó y la que le devolviste. Cuando alguien pregunta cuántas le quedan, los dos miran el mismo número.</p>
+      </div>
+      <figure class="lp-vis" role="img" aria-label="Ejemplo de un pack de 8 clases con 3 usadas y 5 disponibles.">
+        <div class="lp-card" aria-hidden="true">
+          <p class="lp-card-h"><b>Pack de 8 clases</b><span class="lp-tag ok">Quedan 5</span></p>
+          <div class="lp-pack">{Array.from({ length: 8 }, (_, i) => <i class:list={[i < 3 && 'used']} />)}</div>
+          <ul class="lp-list" style="margin-top:14px">
+            <li><span class="lp-k">15/12</span><span class="lp-m"><b>Clase utilizada</b><small>Reformer, 9:00</small></span><span class="lp-r"><b>−1</b></span></li>
+            <li><span class="lp-k">10/12</span><span class="lp-m"><b>Clase utilizada</b><small>Reformer, 9:00</small></span><span class="lp-r"><b>−1</b></span></li>
+            <li><span class="lp-k">8/12</span><span class="lp-m"><b>Clase utilizada</b><small>Mat, 19:00</small></span><span class="lp-r"><b>−1</b></span></li>
+            <li><span class="lp-k">7/12</span><span class="lp-m"><b>Compra de pack</b><small>Transferencia</small></span><span class="lp-r"><b>+8</b></span></li>
+          </ul>
+        </div>
+        <figcaption>Datos de ejemplo.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="h-section">
+    <div class="h-wrap">
+      <div class="h-head"><h2 class="h-h2">Las reglas de tu estudio, clase por clase</h2></div>
+      <dl class="lp-rows">
+        <div><dt>Reformer y mat por separado</dt><dd>Cada plan incluye todas las clases o solo algunas. Quien paga mat ve los horarios de mat y quien paga el plan completo ve todos.</dd></div>
+        <div><dt>Feriados</dt><dd>Para el 1 de mayo marcás el día como cerrado. Si ya había reservas, podés cancelarlas y avisarle a cada persona en el mismo paso.</dd></div>
+        <div><dt>Un cambio por un día</dt><dd>Si el jueves la clase de las 9 pasa a las 10, la cambiás solo ese día. El resto de la semana sigue igual.</dd></div>
+        <div><dt>Viajes y lesiones</dt><dd>La persona pide una licencia desde la app para pausar su plan. Con el plan Pro, las lesiones quedan en su ficha para quien da la clase.</dd></div>
+      </dl>
+    </div>
+  </section>
+</LandingLayout>

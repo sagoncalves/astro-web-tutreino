@@ -1,0 +1,105 @@
+---
+import LandingLayout from '../layouts/LandingLayout.astro';
+import { LANDINGS, PRICES_UYU } from '../data/landings';
+import { waLink } from '../utils/meta';
+
+const trial = waLink('Hola, quiero probar Tutreino 30 días gratis en mi gimnasio en Uruguay.');
+
+const faqs = [
+  {
+    q: '¿Puedo pasar mis socios desde Excel?',
+    a: 'Sí. Cargás tu planilla con nombre, email, cédula, teléfono y vencimiento, o las clases que le quedan a cada persona si vendés packs. Antes de importar ves la lista completa y la corregís ahí mismo. Los débitos automáticos de otro sistema no se trasladan con la planilla: los revisamos con vos para que nadie pague dos veces.',
+  },
+  {
+    q: '¿Funciona fuera de Montevideo?',
+    a: 'Sí. Se usa desde el navegador y desde el celular, y hoy trabajan con Tutreino gimnasios de Montevideo y del interior. La puesta en marcha la hacemos con vos a distancia.',
+  },
+  {
+    q: '¿Necesito comprar algún equipo?',
+    a: `Para empezar alcanza con una computadora, una tablet o un celular. Si querés manejar la puerta con un molinete o una terminal de rostro, mirá <a href="${LANDINGS.acceso.path}">con qué equipos trabajamos</a>.`,
+  },
+  {
+    q: '¿Qué hago con un socio que se va de viaje?',
+    a: 'Puede pedir una licencia desde la app para pausar su plan. También la podés cargar vos desde el panel.',
+  },
+  {
+    q: '¿En qué horario atiende el soporte?',
+    a: 'De lunes a viernes de 9 a 18, hora de Uruguay, por WhatsApp y en español.',
+  },
+  {
+    q: '¿Puedo irme si no me sirve?',
+    a: 'Sí. No hay permanencia y te llevás tus datos. Antes de pagar tenés 30 días de prueba sin tarjeta.',
+  },
+];
+---
+<LandingLayout
+  page="uruguay"
+  h1="Software para gimnasios en Uruguay"
+  accent="en Uruguay"
+  lead="Tutreino junta los cobros, las reservas, las rutinas y la entrada de tu gimnasio. Cobrás en pesos o en dólares, conciliás las transferencias del BROU y emitís el e-Ticket en el mismo lugar donde registrás el pago."
+  cta={{ label: 'Probar 30 días gratis', href: trial }}
+  link={{ label: 'Ver los precios en pesos', href: '#precios-uy' }}
+  faqs={faqs}
+  closing={{
+    title: 'Empezá con tu lista de socios.',
+    text: 'Mandanos un mensaje, creamos tu gimnasio y cargamos juntos la primera planilla.',
+    cta: { label: 'Probar 30 días gratis', href: trial },
+  }}
+  related={['sedes', 'pilates', 'acceso']}
+>
+  <figure class="lp-vis" slot="visual" role="img" aria-label="Ejemplo de los cobros de un día: débito automático de Mercado Pago, dólares en efectivo, transferencia y tarjeta OCA, cada uno con su comprobante.">
+    <div class="lp-card" aria-hidden="true">
+      <p class="lp-card-h"><b>Cobros de hoy</b><span>martes, 18:40</span></p>
+      <ul class="lp-list">
+        <li><span class="lp-av">LF</span><span class="lp-m"><b>Lucía F.</b><small>Débito automático, Mercado Pago</small></span><span class="lp-r"><b>$ 2.200</b><span class="lp-tag ok">e-Ticket A 128</span></span></li>
+        <li><span class="lp-av">BS</span><span class="lp-m"><b>Bruno S.</b><small>Efectivo: US$ 60, vuelto $ 30</small></span><span class="lp-r"><b>$ 2.400</b><span class="lp-tag ok">e-Ticket A 129</span></span></li>
+        <li><span class="lp-av">SP</span><span class="lp-m"><b>Sofía P.</b><small>Transferencia, comprobante desde la app</small></span><span class="lp-r"><b>$ 1.500</b><span class="lp-tag wait">Por confirmar</span></span></li>
+        <li><span class="lp-av">ER</span><span class="lp-m"><b>Estudio Rodríguez</b><small>OCA crédito, con RUT</small></span><span class="lp-r"><b>$ 2.600</b><span class="lp-tag ok">e-Factura A 130</span></span></li>
+      </ul>
+    </div>
+    <figcaption>Datos de ejemplo.</figcaption>
+  </figure>
+
+  <section class="h-section">
+    <div class="h-wrap">
+      <div class="h-head">
+        <h2 class="h-h2">Cobrá como te pagan acá</h2>
+        <p class="h-sub">En un mismo día te pagan con débito automático, con una transferencia y con dólares en la mano. Cada cobro queda en la ficha del socio con su medio de pago.</p>
+      </div>
+      <dl class="lp-rows">
+        <div><dt>Mercado Pago</dt><dd>Conectás la cuenta de tu gimnasio. Tus socios pagan con tarjeta desde la app o dejan la cuota en débito automático, que se cobra sola cada mes.</dd></div>
+        <div><dt>Transferencia</dt><dd>El socio sube el comprobante desde la app y vos lo confirmás. Para conciliar, cargás el Excel de movimientos del BROU y Tutreino busca a qué pago corresponde cada transferencia.</dd></div>
+        <div><dt>Tarjeta en el mostrador</dt><dd>Cobrás con tu terminal y registrás si fue Visa, Mastercard, OCA, Maestro o American Express, a crédito o a débito.</dd></div>
+        <div><dt>Pesos y dólares</dt><dd>La caja se abre y se cierra por turno. Si te pagan en dólares, calcula el vuelto en pesos con la cotización que cargaste al abrir.</dd></div>
+        <div><dt>e-Ticket y e-Factura</dt><dd>El comprobante sale al registrar el cobro, a través de Facturando. Así funciona la <a href={LANDINGS.factura.path}>facturación electrónica para gimnasios</a>.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="h-section h-chalk">
+    <div class="h-wrap lp-split">
+      <h2 class="h-h2">La sala y la recepción ven lo mismo</h2>
+      <div class="lp-prose">
+        <p><b>Reservas.</b> Cada clase tiene su cupo y los socios reservan desde el celular. Si tenés un estudio, mirá cómo se arman los <a href={LANDINGS.pilates.path}>horarios y los packs de pilates</a>. Si tenés un box, mirá cómo se cargan los <a href={LANDINGS.crossfit.path}>WOD de CrossFit</a>.</p>
+        <p><b>Rutinas.</b> El entrenador arma la rutina y el socio registra sus series en la app. Con el plan Pro, la IA prepara una primera versión y el entrenador la ajusta. Si trabajás por tu cuenta, hay una página para <a href={LANDINGS.entrenadores.path}>entrenadores personales</a>.</p>
+        <p><b>Entrada.</b> Quien tiene la cuota al día pasa con su QR, su rostro o su huella. Conocé las opciones de <a href={LANDINGS.acceso.path}>control de acceso</a>.</p>
+        <p><b>Bajas.</b> Con el plan Pro, una lista muestra a los socios que vienen menos o que están por vencer, para que alguien del equipo les escriba a tiempo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="h-section" id="precios-uy">
+    <div class="h-wrap">
+      <div class="h-head">
+        <h2 class="h-h2">Precios en pesos uruguayos</h2>
+        <p class="h-sub">Sin permanencia. Si pagás el año, un mes es gratis.</p>
+      </div>
+      <dl class="lp-rows lp-prices">
+        <div><dt>Starter</dt><dd>Hasta 500 socios y una sucursal. Reservas, cobros y app para socios con la marca Tutreino.</dd><dd class="lp-amt">$ {PRICES_UYU.starter} <small>/ mes</small></dd></div>
+        <div><dt>Pro</dt><dd>Socios ilimitados, <a href={LANDINGS.sedes.path}>varias sucursales</a>, app con tu marca, rutinas con IA y permisos por rol.</dd><dd class="lp-amt">$ {PRICES_UYU.pro} <small>/ mes</small></dd></div>
+        <div><dt>Elite</dt><dd>Todo lo de Pro más el WhatsApp de tu gimnasio dentro del panel, con un asistente que responde y anota interesados.</dd><dd class="lp-amt">$ {PRICES_UYU.elite} <small>/ mes</small></dd></div>
+      </dl>
+      <p class="lp-after"><a href="/#precios">Comparar los planes completos</a></p>
+    </div>
+  </section>
+</LandingLayout>

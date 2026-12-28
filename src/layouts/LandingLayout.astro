@@ -1,0 +1,110 @@
+---
+/**
+ * LandingLayout: the shell of the Uruguay landing pages.
+ * Hero (one H1), the page's own sections in the default slot, visible questions as H3,
+ * related pages and the closing band. Metadata comes from src/data/landings.ts.
+ */
+import SiteLayout from './SiteLayout.astro';
+import WaGlyph from '../components/WaGlyph.astro';
+import { createPageMeta, SITE_CONFIG } from '../utils/meta';
+import { LANDINGS, type LandingKey } from '../data/landings';
+import '../styles/sections.css';
+import '../styles/landing.css';
+
+interface Cta {
+  label: string;
+  /** A wa.me link gets the WhatsApp glyph and opens in a new tab */
+  href: string;
+}
+
+export interface Props {
+  page: LandingKey;
+  /** The H1. Its accent phrase goes in the logo blue */
+  h1: string;
+  accent: string;
+  lead: string;
+  cta: Cta;
+  /** Quiet text link beside the button */
+  link?: Cta;
+  /** Answers may hold links, so they are HTML */
+  faqs: { q: string; a: string }[];
+  closing: { title: string; text: string; cta: Cta };
+  related: LandingKey[];
+}
+
+const { page, h1, accent, lead, cta, link, faqs, closing, related } = Astro.props;
+const landing = LANDINGS[page];
+const meta = createPageMeta(landing.path, landing);
+const [before, after] = h1.split(accent);
+const isWa = (href: string) => href.startsWith('https://wa.me/');
+const wa = (href: string) => (isWa(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+---
+<SiteLayout {...meta} ogLocale="es_UY" ctaBar>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE_CONFIG.url },
+      { '@type': 'ListItem', position: 2, name: landing.name, item: `${SITE_CONFIG.url}${landing.path}` },
+    ],
+  })} />
+
+  <header class="lp-hero" data-cta-bar-hide>
+    <div class="h-wrap">
+      <nav class="lp-crumbs" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">{landing.name}</span>
+      </nav>
+      <h1 class="lp-h1">{before}<span class="lp-accent">{accent}</span>{after}</h1>
+      <div class="lp-hero-grid">
+        <div class="lp-hero-copy">
+          <p class="lp-lead">{lead}</p>
+          <div class="lp-ctas">
+            <a href={cta.href} class="h-btn" data-demo="superior" {...wa(cta.href)}>{isWa(cta.href) && <WaGlyph />}{cta.label}</a>
+            {link && <a href={link.href} class="h-link">{link.label}</a>}
+          </div>
+        </div>
+        <slot name="visual" />
+      </div>
+    </div>
+  </header>
+
+  <slot />
+
+  <section class="h-section h-chalk" id="preguntas">
+    <div class="h-wrap lp-faq">
+      <h2 class="h-h2 h-h2-quiet">Preguntas frecuentes</h2>
+      <div class="lp-faq-list">
+        {faqs.map((f) => (
+          <div class="lp-q">
+            <h3>{f.q}</h3>
+            <p set:html={f.a} />
+          </div>
+        ))}
+      </div>
+    </div>
+    <nav class="h-wrap lp-more" aria-label="Más para tu gimnasio">
+      <p class="lp-more-h">Más para tu gimnasio</p>
+      <ul>
+        {related.map((key) => (
+          <li><a href={LANDINGS[key].path}><b>{LANDINGS[key].name}</b><span>{LANDINGS[key].teaser}</span></a></li>
+        ))}
+      </ul>
+    </nav>
+  </section>
+
+  <section class="h-final-wrap" data-cta-bar-hide>
+    <div class="h-final">
+      <p class="h-final-h lp-final-h">{closing.title}</p>
+      <p class="h-final-sub lp-final-sub">{closing.text}</p>
+      <a href={closing.cta.href} class="h-btn h-btn-light" data-demo="inferior" {...wa(closing.cta.href)}>{isWa(closing.cta.href) && <WaGlyph />}{closing.cta.label}</a>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  import { track } from '@vercel/analytics';
+  // The page is already part of the event in Vercel Analytics; `lugar` says which of its two buttons
+  document.querySelectorAll<HTMLAnchorElement>('[data-demo]').forEach((a) => {
+    a.addEventListener('click', () => track('demo_click', { lugar: a.dataset.demo ?? '', pagina: location.pathname }));
+  });
+</script>

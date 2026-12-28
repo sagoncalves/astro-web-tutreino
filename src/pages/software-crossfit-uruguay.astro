@@ -1,0 +1,156 @@
+---
+import LandingLayout from '../layouts/LandingLayout.astro';
+import { LANDINGS, PRICES_UYU } from '../data/landings';
+import { waLink } from '../utils/meta';
+
+const demo = waLink('Hola, tengo un box y quiero ver cómo se arma un WOD en Tutreino.');
+
+// The same WOD on three dates. The bar is the time against the slowest one (9:40)
+const attempts = [
+  { date: '14/8', time: '9:40', how: 'Escalado', w: 100 },
+  { date: '2/10', time: '8:12', how: 'Rx', w: 84.8 },
+  { date: '17/12', time: '7:05', how: 'Rx', w: 73.3, best: true },
+];
+
+const board = [
+  { name: 'Nicolás P.', tries: '3 intentos', time: '6:12', prize: 'Un mes gratis' },
+  { name: 'Martina R.', tries: '2 intentos', time: '6:48' },
+  { name: 'Joaquín S.', tries: '1 intento', time: '7:05' },
+  { name: 'Agustina L.', tries: '2 intentos', time: '7:31' },
+];
+
+const faqs = [
+  {
+    q: '¿Todos ven el mismo WOD el mismo día?',
+    a: 'El programa avanza por días de entrenamiento: quien viene por segunda vez en la semana ve el día 2. Si en tu box el WOD va por fecha, activás que cada persona elija el día y abre el que toca hoy.',
+  },
+  {
+    q: '¿Lo pueden ver antes de venir?',
+    a: `Lo decidís vos. De entrada, los ejercicios aparecen después del check-in, que puede ser en recepción o <a href="${LANDINGS.acceso.path}">en la puerta</a>. Si preferís que lo vean desde la noche anterior, lo cambiás en la configuración.`,
+  },
+  {
+    q: '¿Hay una tabla con el resultado del WOD de toda la clase?',
+    a: 'No. Cada atleta ve su propio historial y los entrenadores ven el de cualquiera, persona por persona. La tabla entre atletas está en los retos.',
+  },
+  {
+    q: '¿Qué pasa si alguien no anota su resultado?',
+    a: 'El entrenamiento se guarda igual, pero esa vez no entra en el historial del WOD y no se puede agregar más tarde.',
+  },
+  {
+    q: '¿Cuánto sale para un box?',
+    a: `El Pro sale $ ${PRICES_UYU.pro} por mes y trae los resultados del WOD, los retos y la app con el nombre y el logo de tu box. Con el Starter, de $ ${PRICES_UYU.starter}, tenés reservas y cobros para hasta 500 socios. Los dos se prueban 30 días: <a href="/#precios">mirá qué incluye cada uno</a>.`,
+  },
+];
+---
+<LandingLayout
+  page="crossfit"
+  h1="Software para CrossFit y funcional en Uruguay"
+  accent="CrossFit y funcional"
+  lead="Programás el WOD, tu gente reserva la clase y anota su resultado al terminar. Cuando ese mismo WOD vuelve a salir, cada persona ve su mejor marca y la fecha en que la hizo."
+  cta={{ label: 'Pedir una demo para mi box', href: demo }}
+  link={{ label: 'Ver los planes', href: '/#precios' }}
+  faqs={faqs}
+  closing={{
+    title: 'Mandanos el WOD de mañana.',
+    text: 'En la demo lo cargamos juntos y ves cómo le aparece a tu gente en el celular.',
+    cta: { label: 'Pedir una demo por WhatsApp', href: demo },
+  }}
+  related={['uruguay', 'acceso', 'entrenadores']}
+>
+  <figure class="lp-vis" slot="visual" role="img" aria-label="Ejemplo de un WOD For Time 21-15-9 con thrusters y dominadas. Martina lo hizo tres veces: 9:40 escalado en agosto, 8:12 Rx en octubre y 7:05 Rx en diciembre, su mejor marca.">
+    <div class="lp-card" aria-hidden="true">
+      <p class="lp-card-h"><b>21-15-9</b><span>For Time, límite 10 min</span></p>
+      <ul class="lp-moves">
+        <li><b>Thruster</b><span>43/30 kg</span></li>
+        <li><b>Dominadas</b><span>peso corporal</span></li>
+      </ul>
+      <p class="lp-card-sub">Martina lo hizo tres veces</p>
+      <ol class="lp-bars">
+        {attempts.map((a, i) => (
+          <li class:list={[a.best && 'best']} style={`--w:${a.w}%;--i:${i}`}>
+            <span class="lp-bars-k">{a.date}</span>
+            <span class="lp-bars-t"><i /></span>
+            <span class="lp-bars-v"><b>{a.time}</b><small>{a.best ? `${a.how}, su mejor` : a.how}</small></span>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <figcaption>Datos de ejemplo.</figcaption>
+  </figure>
+
+  <section class="h-section">
+    <div class="h-wrap lp-split">
+      <h2 class="h-h2">Cargás el WOD una vez y cada uno ve su peso</h2>
+      <div class="lp-prose">
+        <p>Elegís AMRAP, For Time, EMOM o Tabata y cargás repeticiones, metros o calorías. En cada ejercicio podés escribir dos pesos, por ejemplo 43 y 30, y cada persona ve el que corresponde a su perfil.</p>
+        <p>El cronómetro está en el mismo bloque, con el límite que pusiste. Al terminar, cada uno anota sus rondas o su tiempo. Si el programa es de CrossFit, también marca si lo hizo Rx o escalado.</p>
+        <p>Si alguien se equivoca al anotar, lo corrige desde su app o lo corregís vos desde la ficha. El resto del entrenamiento no cambia.</p>
+        <p>Los resultados del WOD y los tiempos de una simulación HYROX se guardan con el plan Pro.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="h-section h-chalk">
+    <div class="h-wrap">
+      <div class="h-feat reverse lp-feat">
+        <div class="h-feat-copy lp-prose">
+          <h2 class="h-h2 h-h2-quiet">Un reto para competir entre todos</h2>
+          <p>En el WOD, cada atleta se compara con su propia marca. Para comparar a todo el box armás un reto: 100 burpees por tiempo, metros de remo en diez minutos o varias estaciones con un solo reloj.</p>
+          <p>Cada persona se anota desde la app y puede intentarlo varias veces. Cuenta el mejor intento. Vos decidís quién carga los resultados, si la tabla muestra nombres y fotos, y qué premio hay para cada puesto. Los retos también vienen en el plan Pro.</p>
+        </div>
+        <figure class="lp-vis" role="img" aria-label="Ejemplo de la tabla de un reto de 100 burpees por tiempo: Nicolás primero con 6:12, Martina con 6:48, Joaquín con 7:05 y Agustina con 7:31.">
+          <div class="lp-card" aria-hidden="true">
+            <p class="lp-card-h"><b>100 burpees</b><span>Por tiempo, hasta el 30/12</span></p>
+            <ol class="lp-list">
+              {board.map((p, i) => (
+                <li>
+                  <span class="lp-pos">{i + 1}</span>
+                  <span class="lp-m"><b>{p.name}</b><small>{p.tries}</small></span>
+                  <span class="lp-r"><b>{p.time}</b>{p.prize && <span class="lp-tag ok">{p.prize}</span>}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <figcaption>Datos de ejemplo.</figcaption>
+        </figure>
+      </div>
+
+      <div class="h-feat lp-feat">
+        <div class="h-feat-copy lp-prose">
+          <h2 class="h-h2 h-h2-quiet">Una simulación HYROX ya armada</h2>
+          <p>Elegís la carrera completa, media carrera o solo las estaciones, en categoría Open o Pro. Se agrega al programa en el orden de la competencia, con las distancias y las cargas puestas.</p>
+          <p>En el celular se hace por tramos. Al terminar queda el tiempo de cada estación y el ritmo de cada kilómetro, para compararlos con la próxima simulación.</p>
+        </div>
+        <figure class="lp-vis">
+          <div class="lp-card">
+            <p class="lp-card-h"><b>Las cargas</b><span>kg, hombres/mujeres</span></p>
+            <table class="lp-table lp-flat">
+              <thead><tr><th scope="col">Estación</th><th scope="col">Open</th><th scope="col">Pro</th></tr></thead>
+              <tbody>
+                <tr><td>Empuje de trineo, 50 m</td><td>152/102</td><td>202/152</td></tr>
+                <tr><td>Arrastre de trineo, 50 m</td><td>103/78</td><td>153/103</td></tr>
+                <tr><td>Paseo del granjero, 200 m</td><td>2 × 24/16</td><td>2 × 32/24</td></tr>
+                <tr><td>Zancadas con bolsa, 100 m</td><td>20/10</td><td>30/20</td></tr>
+                <tr><td>Wall ball, 100 repeticiones</td><td>6/4</td><td>9/6</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>Son las cargas que trae la simulación. Las podés cambiar en cada ejercicio.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="h-section">
+    <div class="h-wrap">
+      <div class="h-head"><h2 class="h-h2">Cupos, planes y visitas</h2></div>
+      <dl class="lp-rows">
+        <div><dt>Cupo por horario</dt><dd>La clase de las 19 se llena y la de las 14 no. Cada horario tiene su propio cupo y vos ves la lista de reservas antes de abrir la puerta.</dd></div>
+        <div><dt>Planes por frecuencia</dt><dd>Vendés dos, tres o cinco veces por semana, o pase libre. Si halterofilia se paga aparte, le armás un plan que habilite solo esa clase.</dd></div>
+        <div><dt>Fuerza por porcentaje</dt><dd>Escribís 5 × 3 al 80 % y cada atleta ve los kilos según su máximo, redondeados a los discos que tenés en el box.</dd></div>
+        <div><dt>Visitas</dt><dd>Quien está de paso compra un pase del día en recepción. Vos elegís qué datos pedirle, además del nombre.</dd></div>
+        <div><dt>Ranking del mes</dt><dd>Definís qué suma puntos, por ejemplo venir, cumplir tres días en la semana o terminar un reto. La tabla se calcula cada noche y puede empezar de cero todos los meses.</dd></div>
+      </dl>
+    </div>
+  </section>
+</LandingLayout>

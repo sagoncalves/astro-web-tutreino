@@ -1,0 +1,130 @@
+---
+import LandingLayout from '../layouts/LandingLayout.astro';
+import { LANDINGS, PRICES_UYU } from '../data/landings';
+import { waLink } from '../utils/meta';
+
+const trial = waLink('Hola, doy entrenamiento personal y quiero probar Tutreino con mis clientes.');
+
+// Four weeks of one block, as the app's progression engine works them out:
+// +2,5 % of the load a week, double progression 8 to 10 reps with +2 kg, and a fixed exercise
+const weeks = [
+  { name: 'Sentadilla', rule: '4 × 6, sube 2,5 % por semana', cells: ['70 %', '72 %', '73,5 %', '75,5 %'] },
+  { name: 'Press con mancuernas', rule: '3 series, de 8 a 10', cells: ['8', '9', '10', '8, +2 kg'] },
+  { name: 'Remo en polea', rule: '3 series, fijo', cells: ['12', '12', '12', '12'] },
+];
+
+const faqs = [
+  {
+    q: 'Doy personalizados adentro de un gimnasio. ¿Me sirve?',
+    a: 'Sí. Podés tener una cuenta para tus propios clientes o trabajar en la del gimnasio con un usuario de entrenador. En ese caso, el plan define qué porcentaje es tuyo y el gimnasio ve cada mes cuánto te debe y cuánto ya te pagó.',
+  },
+  {
+    q: '¿Puedo pasar las rutinas que tengo en Excel?',
+    a: 'Con el plan Pro, sí. Subís la planilla, la IA lee las semanas, los días y cada ejercicio con sus series y kilos, y te muestra cómo quedó antes de guardar nada.',
+  },
+  {
+    q: '¿Quién puede ver los videos?',
+    a: 'Solo quien lo grabó, su entrenador y quien administra la cuenta. Se borran a los 90 días. Para grabar hay que tener 18 años o más.',
+  },
+  {
+    q: 'Tengo un cliente que prefiere la rutina en papel. ¿Qué hago?',
+    a: 'La descargás en PDF con tu logo, para imprimirla o mandársela por WhatsApp. También hay un formato pensado para leer en el teléfono.',
+  },
+  {
+    q: '¿Puedo facturar si tengo Monotributo?',
+    a: `Sí. Al conectar la facturación elegís tu régimen: Monotributo, IVA mínimo, IVA general o exonerado. Necesitás una cuenta en Facturando, y acá explicamos <a href="${LANDINGS.factura.path}">cómo se emite cada comprobante</a>.`,
+  },
+  {
+    q: '¿Cuánto cuesta si trabajo por mi cuenta?',
+    a: `El Starter sale $ ${PRICES_UYU.starter} al mes y alcanza para cobrar, dar turnos y armar rutinas. El Pro sale $ ${PRICES_UYU.pro} y suma las consultas con video, las progresiones automáticas, las medidas, la IA y la app con tu nombre y tu logo. <a href="/#precios">Compará los dos planes</a>.`,
+  },
+];
+---
+<LandingLayout
+  page="entrenadores"
+  h1="Software para entrenadores personales en Uruguay"
+  accent="entrenadores personales"
+  lead="Tus clientes abren la rutina en el celular, anotan los kilos y te consultan desde el ejercicio que no les sale. Vos ves quién entrenó, corregís la técnica y cobrás el mes, entrenen con vos o a distancia."
+  cta={{ label: 'Probarlo con mis clientes', href: trial }}
+  link={{ label: 'Ver los planes', href: '/#precios' }}
+  faqs={faqs}
+  closing={{
+    title: 'Empezá con un solo cliente.',
+    text: 'Armamos juntos su rutina y la abrís en el celular como la va a ver esa persona. Los primeros 30 días no se pagan y no pedimos tarjeta.',
+    cta: { label: 'Empezar por WhatsApp', href: trial },
+  }}
+  related={['uruguay', 'factura', 'crossfit']}
+>
+  <figure class="lp-vis" slot="visual" role="img" aria-label="Ejemplo de una consulta sobre la sentadilla búlgara: Carla manda un video de 18 segundos porque se le va la rodilla para adentro, y su entrenador le responde señalando el segundo 11.">
+    <div class="lp-card" aria-hidden="true">
+      <p class="lp-card-h"><b>Sentadilla búlgara</b><span>3 × 8, 14 kg</span></p>
+      <div class="lp-chat">
+        <div class="lp-msg">
+          <p class="lp-msg-h"><b>Carla</b><span>martes, 7:42</span></p>
+          <p>No me salió. En las últimas dos se me va la rodilla para adentro.</p>
+          <div class="lp-clip">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8a.8.8 0 0 0-1.2.7z" /></svg>
+            <span class="lp-clip-bar"><i style="left:61%" /></span>
+            <small>0:18</small>
+          </div>
+        </div>
+        <div class="lp-msg mine">
+          <p class="lp-msg-h"><b>Vos</b><span>martes, 9:10</span></p>
+          <p>Tenés el pie de adelante muy cerca del banco. Alejalo un paso y probá con 12 kg.</p>
+          <p class="lp-msg-mark">Segundo 11 de su video</p>
+        </div>
+      </div>
+    </div>
+    <figcaption>Datos de ejemplo.</figcaption>
+  </figure>
+
+  <section class="h-section">
+    <div class="h-wrap lp-split">
+      <h2 class="h-h2">Qué ves de quien entrena lejos</h2>
+      <div class="lp-prose">
+        <p>Cada cliente puede ser presencial, online o las dos cosas. Quien entrena a distancia abre su rutina cuando quiere, marca las series y anota el peso que usó.</p>
+        <p>En Actividad ves quién entrenó hoy y qué hizo. En otra lista aparecen las personas con el plan al día que llevan una semana o más sin entrenar, para que les escribas.</p>
+        <p>Cuando algo no sale, te preguntan en el mismo ejercicio y pueden grabarse hasta 30 segundos. Marcás el momento del video donde está el error y tu respuesta les queda guardada ahí para la próxima vez. Las consultas con video son del plan Pro.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="h-section h-chalk">
+    <div class="h-wrap h-feat reverse lp-feat">
+      <div class="h-feat-copy lp-prose">
+        <h2 class="h-h2 h-h2-quiet">Escribís una semana y las demás avanzan solas</h2>
+        <p>Armás la primera semana y elegís cómo sigue el bloque: más peso, más repeticiones o una descarga. Un ejercicio puede tener su propia regla o quedar fijo, y siempre podés cambiar una semana a mano.</p>
+        <p>Si trabajás con porcentajes, la app los pasa a kilos con el máximo de cada cliente y redondea a los discos y las mancuernas que cargaste en la configuración.</p>
+        <p>Las progresiones también son del Pro, que además trae un asistente con IA: le pedís un programa por escrito y lo corregís antes de asignarlo.</p>
+      </div>
+      <figure class="lp-vis">
+        <div class="lp-card">
+          <p class="lp-card-h"><b>Bloque de 4 semanas</b><span>Día 1</span></p>
+          <table class="lp-table lp-flat lp-weeks">
+            <thead><tr><th scope="col">Ejercicio</th><th scope="col"><abbr title="Semana 1">S1</abbr></th><th scope="col"><abbr title="Semana 2">S2</abbr></th><th scope="col"><abbr title="Semana 3">S3</abbr></th><th scope="col"><abbr title="Semana 4">S4</abbr></th></tr></thead>
+            <tbody>
+              {weeks.map((w) => (
+                <tr><td>{w.name}<small>{w.rule}</small></td>{w.cells.map((c) => <td>{c}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <figcaption>Datos de ejemplo. En la sentadilla, porcentaje del máximo; en los otros, repeticiones.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="h-section">
+    <div class="h-wrap">
+      <div class="h-head"><h2 class="h-h2">Turnos, cobros y clientes nuevos</h2></div>
+      <dl class="lp-rows">
+        <div><dt>Turnos uno a uno</dt><dd>Publicás tus horarios con un solo lugar y cada cliente reserva el suyo desde el celular. Si entrenás a dos o tres personas juntas, le das más lugares a esa hora.</dd></div>
+        <div><dt>Mensualidad</dt><dd>Se debita sola con Mercado Pago, o tu cliente transfiere y te manda el comprobante desde la app. Cuando el plan vence, la rutina no se abre hasta que lo renueve.</dd></div>
+        <div><dt>Sesiones sueltas</dt><dd>Vendés un pack de 4, 8 o las sesiones que quieras. Los dos ven cuántas quedan.</dd></div>
+        <div><dt>Un precio acordado</dt><dd>Si a alguien le cobrás distinto, creás un plan que ve solo esa persona.</dd></div>
+        <div><dt>Clientes nuevos</dt><dd>Les pasás un enlace. Crean su cuenta, confirman el correo y pagan el primer mes sin que cargues sus datos.</dd></div>
+        <div><dt>Medidas y fotos</dt><dd>Con el plan Pro elegís cada cuántas semanas les toca medirse. Cargan peso, cintura o lo que les pidas, con fotos si quieren, y vos lo seguís en su ficha.</dd></div>
+      </dl>
+    </div>
+  </section>
+</LandingLayout>

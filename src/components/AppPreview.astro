@@ -2,11 +2,12 @@
 /**
  * AppPreview: the owner adds a logo, a name, a phrase and a color, and sees their app and its App Store and
  * Google Play listings follow. It all happens in the browser; nothing is uploaded.
- * The listings credit Tutreino as the developer, since the apps are published under its name.
+ * Google Play credits Tutreino as the developer. The App Store account is under another name, so that listing
+ * shows no developer line.
  * Every discipline's classes are rendered up front and the script only shows the chosen one.
  */
 import WaGlyph from './WaGlyph.astro';
-import { waLink } from '../utils/meta';
+import { basePrice, priceAttrs, waLink } from '../utils/meta';
 
 const marks = {
   iron: 'M6 4h3v16H6zm9 0h3v16h-3zM4 9h16v6H4z',
@@ -95,8 +96,9 @@ const shots = [{ caption: 'Reservá tu clase', on: 0 }, { caption: 'Pagá en seg
         </fieldset>
 
         <div class="h-bf-cta">
-          <a href={waLink('Hola, vi cómo quedaría la app de mi gimnasio y quiero probar Tutreino 30 días gratis.')} data-wa-base={waLink('')} class="h-btn" target="_blank" rel="noopener noreferrer"><WaGlyph />Quiero esta app</a>
-          <p class="h-bf-pro">La app con tu marca viene en el <b>plan Pro</b>. En las tiendas se publica a nombre de Tutreino.</p>
+          <p class="h-bf-price"><span><b>Plan Pro</b>, con tu marca</span><span class="h-bf-amt"><span data-cur>UYU</span> <span {...priceAttrs('pro')}>{basePrice('pro')}</span> <small>/ mes</small></span></p>
+          <a href={waLink('Hola, vi cómo quedaría la app de mi gimnasio y quiero probar Tutreino 30 días gratis.')} data-wa-base={waLink('')} data-lugar="simulador" data-intencion="marca" class="h-btn" target="_blank" rel="noopener noreferrer"><WaGlyph />Quiero esta app</a>
+          <p class="h-bf-note">En las tiendas aparece con tu nombre y tu logo. Como desarrollador figuramos nosotros.</p>
         </div>
       </form>
 
@@ -153,7 +155,6 @@ const shots = [{ caption: 'Reservá tu clase', on: 0 }, { caption: 'Pagá en seg
                     ))}
                   </div>
                   <p class="h-lst-desc">Reservá clases, pagá tu membresía y seguí tu rutina desde el celular.</p>
-                  <div class="h-as-dev">Tutreino</div>
                 </div>
               </div>
               <figcaption>En App Store</figcaption>
@@ -517,8 +518,11 @@ legend.h-bf-lab { margin-bottom: 7px; }
 .h-bf-chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .h-bf-cta { display: grid; gap: 10px; padding-top: 2px; }
 .h-bf-cta .h-btn { width: 100%; }
-.h-bf-pro { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); text-align: center; }
-.h-bf-pro b { color: var(--ink); }
+.h-bf-price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; font-size: 16px; line-height: 1.35; color: var(--ink-2); }
+.h-bf-price b { color: var(--ink); }
+.h-bf-amt { font-family: var(--f-head); font-weight: 800; font-size: 22px; letter-spacing: -.02em; white-space: nowrap; color: var(--ink); }
+.h-bf-amt small { font-family: var(--f-text); font-weight: 700; font-size: 14px; letter-spacing: 0; color: var(--ink-2); }
+.h-bf-note { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); text-align: center; }
 
 /* app icon: logo, example mark or initials */
 .h-bic { --s: 64px; flex-shrink: 0; display: grid; place-items: center; width: var(--s); height: var(--s); overflow: hidden; border-radius: calc(var(--s) * .225); background: var(--gym); color: var(--gym-on); font-family: var(--f-head); font-weight: 800; line-height: 1; transition: background-color .25s ease, color .25s ease; }
@@ -575,7 +579,6 @@ legend.h-bf-lab { margin-bottom: 7px; }
 .h-mini i.on { background: var(--gym); }
 .h-mini i.lg { height: 30px; }
 .h-lst .h-lst-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: 9px; }
-.h-as-dev { margin-top: 5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #007aff; font-weight: 600; }
 .h-gp .h-bic { border-radius: calc(var(--s) * .2); }
 .h-gp-dev { margin-top: 2px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #01875f; font-weight: 700; }
 .h-gp-stats { display: flex; justify-content: space-between; gap: 6px; margin-top: 11px; text-align: center; font-size: 10px; color: #6b7280; }

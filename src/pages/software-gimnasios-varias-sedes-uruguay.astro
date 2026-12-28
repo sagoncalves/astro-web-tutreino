@@ -1,0 +1,119 @@
+---
+import LandingLayout from '../layouts/LandingLayout.astro';
+import { LANDINGS } from '../data/landings';
+
+const rooms = [
+  { name: 'Centro', taken: 12, tag: 'Lleno', tone: 'no' },
+  { name: 'Cordón', taken: 8, tag: '4 lugares', tone: 'ok' },
+];
+
+const faqs = [
+  {
+    q: '¿Necesito una cuenta de gestión por cada sede?',
+    a: 'Podés administrar varias sucursales desde una cuenta con Pro. Cada local tiene su agenda y su equipo. Para el personal podés crear usuarios con permisos propios.',
+  },
+  {
+    q: '¿Un socio puede usar la misma cuota en los dos locales?',
+    a: 'Sí, si vos lo definís así. En la ficha de cada socio elegís en qué sucursales puede reservar: una, varias o todas. Un pase solo para Centro puede convivir con otro para las dos sedes. Si tus reglas son distintas, contanos el caso y lo revisamos en la demo antes de que cambies de sistema.',
+  },
+  {
+    q: '¿Cada sede tiene su propia caja?',
+    a: `Sí. Cada sucursal abre y cierra sus cajas por turno. Si facturás con DGI, cada venta sale con la sucursal que le corresponde. Mirá cómo funciona la <a href="${LANDINGS.factura.path}">facturación electrónica</a>.`,
+  },
+  {
+    q: '¿Qué pasa con las reservas que ya tengo cuando me cambio?',
+    a: 'Tutreino permite importar la base de socios desde Excel. Para las reservas futuras, los saldos y los pagos recurrentes hay que revisar por separado qué datos podés exportar y qué se puede trasladar. Podemos empezar con un ejemplo sin datos personales.',
+  },
+  {
+    q: '¿Puedo probarlo antes de contratar?',
+    a: 'Sí. Tutreino ofrece 30 días de prueba sin tarjeta. Si querés evaluar dos sucursales, pedí que revisemos juntos el alcance de la prueba y cómo preparar las dos agendas.',
+  },
+];
+---
+<LandingLayout
+  page="sedes"
+  h1="Software para gimnasios con varias sedes en Uruguay"
+  accent="varias sedes"
+  lead="¿Abrís un segundo local? Con Tutreino podés organizar los horarios, los socios y el equipo de cada sucursal desde una misma cuenta. Recepción trabaja con la agenda que le corresponde y vos podés consultar cómo viene cada sede y el negocio en conjunto."
+  cta={{ label: 'Pedir una demo con dos sedes', href: '/contacto' }}
+  faqs={faqs}
+  closing={{
+    title: '¿Qué pasa en tu gimnasio a las seis de la tarde?',
+    text: 'Contanos cuántas sedes tenés y qué clase te interesa revisar.',
+    cta: { label: 'Coordinar una demo por WhatsApp desde Contacto', href: '/contacto' },
+  }}
+  related={['factura', 'acceso', 'uruguay']}
+>
+  <figure class="lp-vis" slot="visual" role="img" aria-label="Funcional a las 18 en dos sedes: Centro tiene los 12 lugares ocupados y Cordón tiene 8 de 12. Sumadas quedan cuatro lugares, todos en Cordón.">
+    <div class="lp-rooms" aria-hidden="true">
+      {rooms.map((r) => (
+        <div class="lp-card">
+          <p class="lp-card-h"><b>{r.name}</b><span class={`lp-tag ${r.tone}`}>{r.tag}</span></p>
+          <p class="lp-room-t">Funcional, 18:00</p>
+          <div class="lp-spots">
+            {Array.from({ length: 12 }, (_, i) => <i class:list={[i < r.taken && 'on']} style={`--i:${i}`} />)}
+          </div>
+          <p class="lp-room-n"><b>{r.taken}</b> de 12 lugares</p>
+        </div>
+      ))}
+    </div>
+    <p class="lp-total" aria-hidden="true"><span>Si mirás solo el total</span><b>20 de 24, quedan 4 lugares</b></p>
+  </figure>
+
+  <section class="h-section">
+    <div class="h-wrap lp-split">
+      <h2 class="h-h2">Dos clases a las 18 y una agenda para cada local</h2>
+      <div class="lp-prose">
+        <p>Imaginá que das <a href={LANDINGS.crossfit.path}>funcional</a> a las 18 en Centro y en Cordón. En Centro se ocuparon los 12 lugares. En Cordón hay 8 reservas para 12 cupos. Si mirás solo el total, ves cuatro lugares libres. Para quien quiere entrenar en Centro, la clase ya está llena.</p>
+        <p>Con una agenda por sucursal, tu equipo puede revisar el horario y el cupo del local consultado antes de ofrecer una alternativa. Tus socios pueden reservar clases desde la app. En la demo podemos usar dos horarios de tu gimnasio para ver cómo se organiza cada grupo.</p>
+        <p>Si las dos sedes tienen una semana parecida, copiás los horarios de una a la otra y cambiás solo lo que es distinto.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="h-section h-chalk">
+    <div class="h-wrap h-feat reverse lp-feat">
+      <div class="h-feat-copy lp-prose">
+        <h2 class="h-h2 h-h2-quiet">Definí qué puede hacer cada persona del equipo</h2>
+        <p>Cuando sumás una sede, también cambia quién se ocupa de cada tarea. En Tutreino podés crear cuentas para recepción, entrenadores y administración, y asignar permisos según el rol. También podés limitar una cuenta a una sucursal: quien atiende en Cordón trabaja con los socios y los informes de Cordón.</p>
+        <p>Una forma de empezar es anotar tres tareas de tu operación diaria. ¿Quién revisa las reservas? ¿Quién actualiza las rutinas? ¿Quién consulta las métricas de las dos sedes? Traé esa lista y revisamos juntos qué permisos necesitás para cada tarea.</p>
+      </div>
+      <figure class="lp-vis" role="img" aria-label="Ejemplo de un equipo: la dueña ve todas las sucursales, recepción ve solo Cordón y un entrenador ve Centro y Cordón.">
+        <div class="lp-card" aria-hidden="true">
+          <p class="lp-card-h"><b>Equipo</b><span>4 personas</span></p>
+          <ul class="lp-list">
+            <li><span class="lp-av">LM</span><span class="lp-m"><b>Laura M.</b><small>Administración, todas las pantallas</small></span><span class="lp-tag ok">Todas las sedes</span></li>
+            <li><span class="lp-av">VR</span><span class="lp-m"><b>Valentina R.</b><small>Recepción: socios, ventas y reservas</small></span><span class="lp-tag">Solo Cordón</span></li>
+            <li><span class="lp-av">JP</span><span class="lp-m"><b>Joaquín P.</b><small>Recepción: socios, ventas y reservas</small></span><span class="lp-tag">Solo Centro</span></li>
+            <li><span class="lp-av">BC</span><span class="lp-m"><b>Bruno C.</b><small>Entrenador: rutinas y asistencia</small></span><span class="lp-tag">Centro y Cordón</span></li>
+          </ul>
+        </div>
+        <figcaption>Datos de ejemplo.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="h-section">
+    <div class="h-wrap h-feat lp-feat">
+      <div class="h-feat-copy lp-prose">
+        <h2 class="h-h2 h-h2-quiet">Revisá cada sucursal y después el conjunto</h2>
+        <p>Podés consultar los socios y las métricas por local y acceder a una vista consolidada como administrador general. Elegís la sucursal arriba en el panel y cambian los socios, los cobros y la ocupación de las clases. Si una clase se llena todas las semanas, revisá en qué sede ocurre y qué otros horarios tienen lugar antes de sumar otro turno.</p>
+        <p>El plan Pro incluye varias sucursales, socios ilimitados y una app personalizada con el nombre, el logo y los colores de tu gimnasio. Si todavía trabajás con un solo local, podés <a href="/#precios">comparar los planes de Tutreino</a> antes de decidir.</p>
+      </div>
+      <figure class="lp-vis">
+        <div class="lp-card">
+          <p class="lp-switch" aria-hidden="true"><span class="on">Todas las sucursales</span><span>Centro</span><span>Cordón</span></p>
+          <table class="lp-table">
+            <thead><tr><th scope="col">Sede</th><th scope="col">Socios</th><th scope="col">Cobrado</th><th scope="col">Ocupación</th></tr></thead>
+            <tbody>
+              <tr><td>Centro</td><td>214</td><td>$ 449.400</td><td>91 %</td></tr>
+              <tr><td>Cordón</td><td>126</td><td>$ 264.600</td><td>63 %</td></tr>
+              <tr><td>Todas</td><td>340</td><td>$ 714.000</td><td>79 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>Datos de ejemplo, un mes en dos sedes.</figcaption>
+      </figure>
+    </div>
+  </section>
+</LandingLayout>

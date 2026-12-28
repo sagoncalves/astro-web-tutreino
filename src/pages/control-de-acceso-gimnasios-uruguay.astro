@@ -1,0 +1,101 @@
+---
+import LandingLayout from '../layouts/LandingLayout.astro';
+import { LANDINGS } from '../data/landings';
+import { waLink } from '../utils/meta';
+
+const demo = waLink('Hola, quiero conectar la entrada de mi gimnasio con Tutreino. El equipo que tengo es: ');
+
+const faqs = [
+  {
+    q: '¿Con qué equipos funciona?',
+    a: 'Trabajamos con terminales de rostro de Fusionar (FSClock) y con lectores de rostro y huella AiFace. Las funciones cambian un poco según el equipo. Si ya tenés uno, mandanos la marca y el modelo por WhatsApp y te decimos si se puede conectar.',
+  },
+  {
+    q: '¿Puedo empezar sin molinete?',
+    a: 'Sí. Con una tablet en recepción alcanza para leer el QR de cada socio y ver si tiene la cuota al día.',
+  },
+  {
+    q: '¿Hay que registrar de nuevo a todos los socios?',
+    a: 'Con los lectores AiFace no hace falta. Las personas que ya están cargadas se importan a Tutreino y conservan el rostro y la huella que tenían en el lector.',
+  },
+  {
+    q: '¿Qué pasa si el molinete se queda sin conexión?',
+    a: 'Sigue abriendo con las últimas fechas que recibió. Quien pagó durante el corte pasa cuando vuelve la conexión, y mientras tanto lo puede hacer pasar recepción.',
+  },
+  {
+    q: '¿Sirve para marcar la entrada del personal?',
+    a: `Sí. Las pasadas del equipo pueden contar como su entrada y su salida. Con más de un local, mirá la <a href="${LANDINGS.sedes.path}">gestión de varias sucursales</a>.`,
+  },
+];
+---
+<LandingLayout
+  page="acceso"
+  h1="Control de acceso para gimnasios en Uruguay"
+  accent="Control de acceso"
+  lead="Conectá la entrada con la cuota. Cada persona pasa con su QR, su rostro o su huella. Si el plan está vencido, el ingreso se rechaza y recepción ve el motivo."
+  cta={{ label: 'Consultar por mi equipo', href: demo }}
+  faqs={faqs}
+  closing={{
+    title: '¿Qué tenés hoy en la puerta?',
+    text: 'Mandanos una foto o el modelo del equipo y te decimos cómo conectarlo.',
+    cta: { label: 'Consultar por WhatsApp', href: demo },
+  }}
+  related={['uruguay', 'sedes', 'factura']}
+>
+  <figure class="lp-vis" slot="visual" role="img" aria-label="Ejemplo del registro de accesos: entradas con rostro, huella y QR, un rechazo por plan vencido y otro por llegar al límite de entrenamientos.">
+    <div class="lp-card" aria-hidden="true">
+      <p class="lp-card-h"><b>Registro de accesos</b><span>Hoy, en vivo</span></p>
+      <ul class="lp-list">
+        <li><span class="lp-k">18:09</span><span class="lp-m"><b>Camila S.</b><small>Entrada principal, huella</small></span><span class="lp-tag ok">Entrada</span></li>
+        <li><span class="lp-k">18:07</span><span class="lp-m"><b>Valentina G.</b><small>Llegó al límite de entrenamientos</small></span><span class="lp-tag no">Denegado</span></li>
+        <li><span class="lp-k">18:05</span><span class="lp-m"><b>Bruno C.</b><small>Tablet de recepción, QR</small></span><span class="lp-tag ok">Entrada</span></li>
+        <li><span class="lp-k">18:03</span><span class="lp-m"><b>Diego S.</b><small>Plan vencido</small></span><span class="lp-tag no">Denegado</span></li>
+        <li><span class="lp-k">18:02</span><span class="lp-m"><b>Lucía F.</b><small>Entrada principal, rostro</small></span><span class="lp-tag ok">Entrada</span></li>
+      </ul>
+    </div>
+    <figcaption>Datos de ejemplo.</figcaption>
+  </figure>
+
+  <section class="h-section">
+    <div class="h-wrap">
+      <div class="h-head"><h2 class="h-h2">Tres formas de entrar</h2></div>
+      <dl class="lp-rows">
+        <div><dt>QR en la app</dt><dd>El socio abre su código y lo acerca a la tablet de recepción. El código se renueva solo y sirve una única vez, así que una captura vieja no sirve para entrar.</dd></div>
+        <div><dt>Rostro o huella</dt><dd>El lector reconoce a la persona y libera el molinete. El rostro se registra en recepción o desde la app, según el equipo que tengas.</dd></div>
+        <div><dt>Cédula en recepción</dt><dd>Para quien se olvidó el celular, alguien del equipo escribe el número de cédula y registra el ingreso.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="h-section h-chalk">
+    <div class="h-wrap h-feat reverse lp-feat">
+      <div class="h-feat-copy lp-prose">
+        <h2 class="h-h2 h-h2-quiet">Pagó la cuota y ya puede pasar</h2>
+        <p>Cuando registrás un pago, Tutreino le manda al lector la nueva fecha de vencimiento. Nadie tiene que tocar el aparato ni llevar una lista aparte.</p>
+        <p>Si una persona no pudo entrar, el registro dice por qué: plan vencido, límite de entrenamientos o una cara que el equipo no reconoció. Recepción lo resuelve sin adivinar.</p>
+      </div>
+      <figure class="lp-vis" role="img" aria-label="Ejemplo: a las 18:03 Diego no puede entrar por plan vencido, a las 18:05 paga en recepción y a las 18:07 entra.">
+        <div class="lp-card" aria-hidden="true">
+          <p class="lp-card-h"><b>Diego S.</b><span>martes</span></p>
+          <ol class="lp-turn">
+            <li class="no"><time>18:03</time><i></i><span><b>No pudo entrar</b><small>Plan vencido el lunes</small></span></li>
+            <li><time>18:05</time><i></i><span><b>Pagó en recepción</b><small>Plan mensual, $ 2.200</small></span></li>
+            <li><time>18:05</time><i></i><span><b>El lector recibió la fecha nueva</b><small>Sin tocar el aparato</small></span></li>
+            <li class="ok"><time>18:07</time><i></i><span><b>Entró</b><small>Entrada principal, rostro</small></span></li>
+          </ol>
+        </div>
+        <figcaption>Datos de ejemplo.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="h-section">
+    <div class="h-wrap lp-split">
+      <h2 class="h-h2">Rostro y huella con permiso de cada persona</h2>
+      <div class="lp-prose">
+        <p>El rostro y la huella son datos personales protegidos por la Ley 18.331. Antes de registrarlos, cada persona lee qué se guarda y para qué, y acepta. En su ficha queda cuándo y dónde lo hizo.</p>
+        <p>Es voluntario. Quien no quiera registrar su rostro puede entrar con el QR o por recepción. También puede pedir que se lo borre. En nuestra <a href="/privacidad">política de privacidad</a> está el detalle.</p>
+      </div>
+    </div>
+  </section>
+</LandingLayout>

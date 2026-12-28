@@ -1,0 +1,108 @@
+---
+import LandingLayout from '../layouts/LandingLayout.astro';
+import { LANDINGS } from '../data/landings';
+import { waLink } from '../utils/meta';
+
+const demo = waLink('Hola, quiero ver cómo funciona la facturación electrónica de Tutreino en mi gimnasio.');
+
+const faqs = [
+  {
+    q: '¿Quién emite la factura, Tutreino o mi gimnasio?',
+    a: 'El emisor es tu gimnasio. Tutreino le pasa cada venta a Facturando, que firma el comprobante y lo envía a DGI. El PDF oficial lo ves desde los dos lados.',
+  },
+  {
+    q: '¿También se facturan los cobros de Mercado Pago?',
+    a: 'Sí. El débito automático se cobra sin que nadie abra una pantalla, así que esos pagos se facturan solos o quedan pendientes, según lo que elijas.',
+  },
+  {
+    q: 'Cobré mal una cuota que ya se facturó. ¿Qué hago?',
+    a: 'Anulás la venta o rechazás el pago y la nota de crédito sale sola. Después cobrás de nuevo con los datos correctos y se emite el comprobante nuevo.',
+  },
+  {
+    q: '¿Y si DGI rechaza un comprobante?',
+    a: 'Te llega un aviso con el motivo y la venta vuelve a la lista de pendientes. Corregís el dato y lo emitís otra vez, con un número nuevo.',
+  },
+  {
+    q: '¿Sirve si tengo más de una sucursal?',
+    a: `Sí. Cada sede se vincula con su sucursal de Facturando y el resumen del mes se puede bajar por sede. Más sobre la <a href="${LANDINGS.sedes.path}">gestión de varias sucursales</a>.`,
+  },
+];
+---
+<LandingLayout
+  page="factura"
+  h1="Facturación electrónica para gimnasios en Uruguay"
+  accent="Facturación electrónica"
+  lead="Registrás el pago de la cuota y Tutreino emite el comprobante a través de Facturando, que lo firma y lo envía a DGI. El socio lo recibe por email y lo encuentra en la app."
+  cta={{ label: 'Ver cómo se factura una cuota', href: demo }}
+  faqs={faqs}
+  closing={{
+    title: '¿Hoy facturás en otro sistema?',
+    text: 'Contanos con cuál y cuántos cobros hacés por mes. Te mostramos cómo quedaría en Tutreino.',
+    cta: { label: 'Consultar por WhatsApp', href: demo },
+  }}
+  related={['uruguay', 'sedes', 'acceso']}
+>
+  <figure class="lp-vis" slot="visual" role="img" aria-label="Ejemplo de la lista de comprobantes: e-Tickets a socios y a consumidor final, una e-Factura con RUT y una nota de crédito.">
+    <div class="lp-card" aria-hidden="true">
+      <p class="lp-card-h"><b>Comprobantes</b><span>Emitidos hoy</span></p>
+      <ul class="lp-list">
+        <li><span class="lp-k">18:42</span><span class="lp-m"><b>e-Ticket A 128</b><small>Lucía Fernández, plan mensual</small></span><span class="lp-r"><b>$ 1.950</b></span></li>
+        <li><span class="lp-k">17:15</span><span class="lp-m"><b>e-Ticket A 127</b><small>Consumidor final, agua y barra</small></span><span class="lp-r"><b>$ 240</b></span></li>
+        <li><span class="lp-k">11:05</span><span class="lp-m"><b>e-Factura A 126</b><small>Estudio Rodríguez SRL, con RUT</small></span><span class="lp-r"><b>$ 2.600</b></span></li>
+        <li><span class="lp-k">10:20</span><span class="lp-m"><b>Nota de crédito A 125</b><small>Anula el e-Ticket A 121</small></span><span class="lp-r"><b>−$ 1.950</b></span></li>
+      </ul>
+    </div>
+    <figcaption>Datos de ejemplo.</figcaption>
+  </figure>
+
+  <section class="h-section">
+    <div class="h-wrap">
+      <div class="h-head">
+        <h2 class="h-h2">Un comprobante para cada venta</h2>
+        <p class="h-sub">Vos cobrás como siempre. En el momento del pago ves qué se va a emitir y a nombre de quién.</p>
+      </div>
+      <dl class="lp-rows">
+        <div><dt>e-Ticket</dt><dd>Para la cuota de un socio o una venta a consumidor final. Es el que más vas a usar.</dd></div>
+        <div><dt>e-Factura</dt><dd>Para una empresa que paga la cuota de su gente. Cargás el RUT y la razón social una vez y quedan guardados en la ficha del socio.</dd></div>
+        <div><dt>Nota de crédito</dt><dd>Para anular una factura, entera o en parte. Sale sola cuando anulás una venta, rechazás un pago o devolvés un cobro de Mercado Pago.</dd></div>
+      </dl>
+      <p class="lp-after">Podés facturar todo al cobrar, decidirlo en cada cobro o dejar las ventas pendientes y emitirlas después, de a una o varias juntas.</p>
+    </div>
+  </section>
+
+  <section class="h-section h-chalk">
+    <div class="h-wrap lp-split">
+      <h2 class="h-h2">Qué necesitás para empezar</h2>
+      <ol class="lp-steps">
+        <li><h3>Una cuenta en Facturando</h3><p>Es el proveedor uruguayo de facturación electrónica con el que trabajamos. La cuenta es de tu gimnasio y se contrata con ellos.</p></li>
+        <li><h3>Conectarla con Tutreino</h3><p>Generás un token en Facturando y lo pegás en la configuración. Se guarda cifrado.</p></li>
+        <li><h3>Definir el régimen y el IVA</h3><p>IVA general, IVA mínimo, Monotributo o Exonerado, con la tasa de los planes y la de los productos. Confirmalo antes con tu contador. También sirve para <a href={LANDINGS.entrenadores.path}>entrenadores personales</a> que facturan por su cuenta.</p></li>
+        <li><h3>Activarla</h3><p>Primero recorrés las pantallas en vista previa, sin emitir nada. Cuando está todo listo la pasamos a producción y se facturan los cobros desde ese momento.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="h-section">
+    <div class="h-wrap h-feat lp-feat">
+      <div class="h-feat-copy lp-prose">
+        <h2 class="h-h2 h-h2-quiet">El mes cerrado para tu contador</h2>
+        <p>Elegís el mes y ves cuántos comprobantes se emitieron, el neto y el IVA. Lo bajás en Excel, en CSV o en PDF, de todo el gimnasio o de una sucursal.</p>
+        <p>Lo que quedó sin facturar aparece en otra lista, con el motivo y con quién registró la venta.</p>
+      </div>
+      <figure class="lp-vis">
+        <div class="lp-card">
+          <p class="lp-card-h"><b>Octubre</b><span>11 facturas, 1 nota de crédito</span></p>
+          <table class="lp-table">
+            <thead><tr><th scope="col">Concepto</th><th scope="col">Importe</th></tr></thead>
+            <tbody>
+              <tr><td>Neto</td><td>$ 44.336</td></tr>
+              <tr><td>IVA</td><td>$ 9.754</td></tr>
+              <tr><td>Total</td><td>$ 54.090</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>Datos de ejemplo, con IVA del 22 %.</figcaption>
+      </figure>
+    </div>
+  </section>
+</LandingLayout>
