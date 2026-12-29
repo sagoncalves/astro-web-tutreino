@@ -8,8 +8,8 @@
 
 .h-head { max-width: 760px; margin-bottom: clamp(36px, 5vw, 56px); }
 .h-head-center { margin-inline: auto; text-align: center; }
-.h-kicker { margin: 0 0 12px; font-size: 16px; font-weight: 700; color: var(--brand-ink); }
-.h-h2 { font-family: var(--f-head); font-weight: 800; font-size: var(--t-h2); line-height: 1; letter-spacing: -.035em; margin: 0; color: var(--ink); max-width: 18ch; }
+.h-kicker { margin: 0 0 12px; font-size: 16px; font-weight: 600; color: var(--brand-ink); }
+.h-h2 { font-family: var(--f-head); font-weight: var(--w-head); font-size: var(--t-h2); line-height: 1; letter-spacing: -.025em; margin: 0; color: var(--ink); max-width: 18ch; }
 .h-h2-quiet { font-size: var(--t-h2-quiet); line-height: 1.04; max-width: 22ch; }
 .h-head-center .h-h2 { margin-inline: auto; }
 .h-sub { margin: 18px 0 0; color: var(--ink-2); font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; max-width: 580px; }
@@ -43,7 +43,7 @@
   .h-feat.reverse .h-feat-copy { order: 0; }
 }
 .h-feat-copy { min-width: 0; }
-.h-feat-h { font-family: var(--f-head); font-weight: 800; font-size: clamp(28px, 3vw, 36px); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 16px; color: var(--ink); max-width: 16ch; }
+.h-feat-h { font-family: var(--f-head); font-weight: var(--w-head); font-size: clamp(28px, 3vw, 36px); line-height: 1.05; letter-spacing: -.025em; margin: 0 0 16px; color: var(--ink); max-width: 16ch; }
 .h-feat-lead { color: var(--ink-2); font-size: 17px; margin: 0 0 24px; max-width: 46ch; }
 .h-feat-pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .h-feat-pts li { display: flex; gap: 12px; align-items: flex-start; color: var(--ink-2); font-size: 16px; line-height: 1.5; }
@@ -51,7 +51,7 @@
 .h-feat-pts svg { width: 22px; height: 22px; flex-shrink: 0; margin-top: 1px; padding: 4px; border-radius: 50%; color: var(--brand-ink); background: var(--brand-soft); }
 
 .h-paym { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
-.h-paym-h { margin: 0 0 14px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.h-paym-h { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: var(--ink); }
 .h-paym-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; }
 .h-paym-list li { display: flex; gap: 10px; align-items: flex-start; }
 .h-paym-list svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; color: var(--brand-ink); }
@@ -69,7 +69,7 @@
 .h-stat-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
 .h-stat { background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 4px; }
 .h-stat-lbl { font-size: 12.5px; font-weight: 700; color: var(--mute); }
-.h-stat-val { font-family: var(--f-head); font-weight: 800; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
+.h-stat-val { font-family: var(--f-head); font-weight: var(--w-head); font-size: clamp(22px, 2.4vw, 30px); line-height: 1.1; letter-spacing: -.015em; color: var(--ink); }
 .h-stat-val small { font-size: .55em; color: var(--mute); margin-left: 2px; }
 .h-stat-trend { font-size: 12.5px; font-weight: 700; color: var(--mute); }
 .h-stat-trend.up { color: var(--ok); }
@@ -99,7 +99,7 @@
 /* ── closing band: the logo blue ──────────────────── */
 .h-final-wrap { padding: 0 clamp(16px, 4vw, 48px) clamp(48px, 6vw, 72px); background: var(--bg-2); }
 .h-final { max-width: 1280px; margin: 0 auto; padding: clamp(56px, 9vw, 112px) clamp(24px, 6vw, 80px); background: var(--brand); border-radius: 28px; text-align: center; }
-.h-final-h { margin: 0; font-family: var(--f-head); font-weight: 800; font-size: var(--t-final); line-height: .95; letter-spacing: -.04em; color: #fff; }
+.h-final-h { margin: 0; font-family: var(--f-head); font-weight: var(--w-head); font-size: var(--t-final); line-height: .95; letter-spacing: -.03em; color: #fff; }
 .h-final-h span { color: var(--ink); }
 .h-final-sub { margin: 22px 0 32px; font-size: clamp(17px, 1.6vw, 20px); font-weight: 700; color: var(--ink); }
 .h-final .h-btn { min-height: 58px; padding: 0 30px; font-size: 18px; }
