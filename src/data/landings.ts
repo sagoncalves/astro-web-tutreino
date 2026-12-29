@@ -1,5 +1,6 @@
 // Uruguay landing pages: one per question a gym owner searches for.
 // The footer, the related links and each page's metadata read from here.
+// The navbar menu groups them by hand: add new ones in src/components/Navbar.astro too.
 // Every product claim on these pages was checked against the app's code (tutreino3) on 2026-12-28.
 
 export interface Landing {

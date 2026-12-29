@@ -57,7 +57,7 @@ const fontsHref = 'https://fonts.googleapis.com/css2?family=League+Spartan:wght@
   <slot name="head" slot="head" />
 
   <div class:list={['h-root', ctaBar && 'h-has-bar']}>
-    <Navbar home={home} cta={navCta} />
+    <Navbar home={home} cta={navCta} ctaBar={ctaBar} />
 
     <slot />
 
@@ -156,109 +156,29 @@ const fontsHref = 'https://fonts.googleapis.com/css2?family=League+Spartan:wght@
   font-size: 16px;
   line-height: 1.55;
   position: relative;
-  /* clip, not hidden: hidden makes .h-root a scroll container and breaks the sticky nav */
+  /* clip, not hidden: hidden makes .h-root a scroll container and breaks sticky blocks inside it */
   overflow-x: hidden;
   overflow-x: clip;
   min-height: 100vh;
+  /* room for the floating navbar; heroes with their own color slide under it with a negative margin */
+  --nav-h: 82px;
+  padding-top: var(--nav-h);
 }
+@media(max-width:1039px) { .h-root { --nav-h: 70px; } }
 .h-root * { box-sizing: border-box; }
 .h-root h1, .h-root h2, .h-root h3 { text-wrap: balance; }
 .h-root p { text-wrap: pretty; }
-/* anchors land below the sticky nav */
-.h-root [id] { scroll-margin-top: 76px; }
+/* anchors land below the navbar */
+.h-root [id] { scroll-margin-top: calc(var(--nav-h) + 14px); }
 
 /* single emphasized phrase in a heading */
 .h-grad { color: var(--brand-ink); }
 .wa-glyph { width: 18px; height: 18px; flex-shrink: 0; }
 
-/* ── Navbar ────────────────────────────────────────────────── */
-.h-nav {
-  position: sticky; top: 0; z-index: 50;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 10px calc(max(0px, (100% - 1280px) / 2) + clamp(20px, 4vw, 48px));
-  background: #fff;
-  border-bottom: 1px solid var(--line);
-}
+/* ── Logo (footer; the navbar in Navbar.astro reuses the name) ── */
 .h-logo { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); }
 .h-logo-img { width: 30px; height: 30px; display: block; flex-shrink: 0; }
 .h-logo-name { font-family: var(--f-head); font-weight: 700; font-size: 25px; line-height: 1; letter-spacing: -0.045em; color: var(--ink); }
-.h-nav .h-logo { font-size: 24px; }
-.h-nav-links { display: flex; align-items: center; gap: 2px; }
-.h-nav-links a {
-  padding: 8px 12px; font-size: 15px; font-weight: 600; color: var(--ink);
-  text-decoration: none; border-radius: 8px;
-  transition: background .18s ease;
-}
-.h-nav-links a:hover { background: var(--bg-2); }
-.h-nav-right { display: inline-flex; align-items: center; gap: 8px; }
-.h-cta-mini {
-  display: inline-flex; align-items: center; gap: 8px;
-  height: 40px; padding: 0 16px;
-  background: var(--brand-ink); color: #fff;
-  text-decoration: none; border-radius: 10px;
-  font-size: 15px; font-weight: 700; white-space: nowrap;
-  transition: background .18s ease;
-}
-.h-cta-mini:hover { background: var(--brand-deep); }
-.h-cta-mini .wa-glyph { width: 17px; height: 17px; }
-@media(max-width:760px) {
-  .h-nav { padding: 8px 16px; }
-  .h-nav .h-logo { font-size: 22px; }
-  .h-nav .h-logo-img { width: 26px; height: 26px; }
-  .h-nav .h-logo-name { font-size: 22px; }
-  .h-nav-links { display: none; }
-  .h-cta-mini { height: 38px; padding: 0 12px; font-size: 14px; gap: 6px; }
-}
-@media(max-width:360px) { .h-cta-mini .wa-glyph { display: none; } }
-
-/* ── Burger + mobile menu ──────────────────────────────────── */
-.h-burger {
-  display: none; flex-direction: column; align-items: center; justify-content: center;
-  gap: 5px; width: 40px; height: 40px; padding: 0; flex-shrink: 0;
-  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
-  cursor: pointer; transition: background .18s ease, border-color .18s ease;
-}
-.h-burger:hover { background: var(--bg-2); border-color: var(--line-2); }
-.h-burger span { display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .22s cubic-bezier(.4,0,.2,1), opacity .18s ease; }
-.h-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.h-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.h-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-.h-mm-backdrop {
-  position: fixed; inset: 0; z-index: 48;
-  background: color-mix(in srgb, var(--ink) 28%, transparent);
-  opacity: 0; pointer-events: none; transition: opacity .26s ease;
-}
-.h-mm-backdrop.open { opacity: 1; pointer-events: auto; }
-.h-mobile-menu {
-  position: fixed; top: 64px; left: 12px; right: 12px;
-  z-index: 49; padding: 12px; display: flex; flex-direction: column; gap: 2px;
-  background: #fff;
-  border: 1px solid var(--line); border-radius: 18px;
-  box-shadow: 0 20px 50px -12px rgba(11,18,32,0.22);
-  transform-origin: top center;
-  opacity: 0; transform: translateY(-10px) scale(.98); pointer-events: none;
-  transition: opacity .24s ease, transform .26s cubic-bezier(.32,.72,0,1);
-}
-.h-mobile-menu.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
-.h-mobile-menu a {
-  padding: 14px 16px; border-radius: 12px; text-decoration: none;
-  color: var(--ink); font-size: 17px; font-weight: 600;
-  display: flex; align-items: center; justify-content: space-between;
-  transition: background .15s ease;
-}
-.h-mobile-menu a:not(.h-mm-cta):hover { background: var(--bg-2); }
-.h-mobile-menu .h-mm-cta { margin-top: 10px; gap: 9px; justify-content: center; background: var(--brand-ink); color: #fff; }
-.h-mobile-menu .h-mm-cta:hover { background: var(--brand-deep); }
-.h-mm-note { margin: 8px 0 2px; text-align: center; font-size: 13.5px; color: var(--mute); }
-.h-mobile-menu.open a { animation: hmmIn .34s both; }
-.h-mobile-menu.open a:nth-child(1) { animation-delay: .03s; }
-.h-mobile-menu.open a:nth-child(2) { animation-delay: .06s; }
-.h-mobile-menu.open a:nth-child(3) { animation-delay: .09s; }
-.h-mobile-menu.open a:nth-child(4) { animation-delay: .12s; }
-.h-mobile-menu.open a:nth-child(5) { animation-delay: .15s; }
-@keyframes hmmIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@media(max-width:760px) { .h-burger { display: flex; } }
-@media(min-width:761px) { .h-mobile-menu, .h-mm-backdrop { display: none !important; } }
 
 /* ── Footer ────────────────────────────────────────────────── */
 .h-foot { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 56px clamp(20px,4vw,48px) 36px; border-top: 1px solid var(--line); }

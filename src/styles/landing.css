@@ -1,7 +1,7 @@
 /* Uruguay landing pages (LandingLayout). Tokens come from SiteLayout, shared blocks from sections.css. */
 
 /* ── hero: the headline runs the full width, then copy beside the page's own picture ── */
-.lp-hero { background: var(--bg-2); padding-block: clamp(20px, 3.4vh, 32px) clamp(56px, 7vw, 88px); overflow: hidden; }
+.lp-hero { background: var(--bg-2); margin-top: calc(-1 * var(--nav-h)); padding-block: calc(var(--nav-h) + clamp(20px, 3.4vh, 32px)) clamp(56px, 7vw, 88px); overflow: hidden; }
 .lp-crumbs { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 14.5px; color: var(--mute); }
 .lp-crumbs a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
 .lp-crumbs a:hover { color: var(--brand-ink); }
@@ -49,7 +49,7 @@
 
 /* ── questions, open on the page ──────────────────── */
 .lp-faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
-.lp-faq > h2 { position: sticky; top: 96px; }
+.lp-faq > h2 { position: sticky; top: calc(var(--nav-h) + 28px); }
 .lp-q { padding: 24px 0; border-top: 1px solid var(--line-2); }
 .lp-q:last-child { border-bottom: 1px solid var(--line-2); }
 .lp-q h3 { margin: 0 0 8px; font-size: 19px; font-weight: 600; line-height: 1.35; color: var(--ink); }

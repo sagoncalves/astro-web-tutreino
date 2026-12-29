@@ -1,84 +1,255 @@
 ---
-import { WA } from '../utils/meta';
-import WaGlyph from './WaGlyph.astro';
-
 /**
- * home — when true, nav links use plain anchors (#section)
- *        instead of absolute paths (/#section).
- *        Set this only on the index page.
+ * Navbar: a floating ink bar that grows into its own menu.
+ * From 1040px it shows the links and opens "Para tu gimnasio"; below that, "Menú" opens everything.
+ * It is fixed, so SiteLayout leaves --nav-h free at the top of every page.
  */
+import { WA } from '../utils/meta';
+import { LANDINGS, type LandingKey } from '../data/landings';
+import WaGlyph from './WaGlyph.astro';
+import Logo from '../assets/logo-inverted.svg';
+
 export interface Props {
+  /**
+   * true on the index page: links are plain anchors (#section), the current section is marked, and the button
+   * asks for a demo until the hero's own trial button has scrolled away.
+   */
   home?: boolean;
-  /** false hides the "Probar gratis" buttons, e.g. on the page clients land on after paying */
+  /** false hides every trial and demo button, e.g. on the page clients land on after paying */
   cta?: boolean;
+  /** true when phones get the sticky trial bar at the bottom, so the top one drops its button there */
+  ctaBar?: boolean;
 }
 
-const { home = false, cta = true } = Astro.props;
+const { home = false, cta = true, ctaBar = false } = Astro.props;
 const p = (anchor: string) => (home ? anchor : `/${anchor}`);
+
+const before = [{ href: '#producto', name: 'Producto' }, { href: '#socios', name: 'App para socios' }];
+const after = [{ href: '#precios', name: 'Precios' }, { href: '#faq', name: 'Preguntas' }];
+
+// A new landing page has to be added here by hand: left, kinds of business; right, topics
+const menu: LandingKey[][] = [
+  ['crossfit', 'pilates', 'entrenadores', 'sedes'],
+  ['factura', 'acceso', 'uruguay'],
+];
+const here = Astro.url.pathname.replace(/(\.html|\/)$/, '');
+const inMenu = menu.flat().some((key) => LANDINGS[key].path === here);
+const wa = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 
-<nav class="h-nav" aria-label="Principal">
-  <a href={home ? '#inicio' : '/'} class="h-logo">
-    <img src="/favicon-96x96.png" alt="" width="30" height="30" class="h-logo-img" />
-    <span class="h-logo-name">tutreino</span>
-  </a>
-  <div class="h-nav-links">
-    <a href={p('#producto')}>Producto</a>
-    <a href={p('#socios')}>Socios</a>
-    <a href={p('#precios')}>Precios</a>
-    <a href={p('#faq')}>FAQ</a>
-  </div>
-  <div class="h-nav-right">
-    {cta && (
-      <a href={WA.trial} class="h-cta-mini" data-lugar="barra-superior" data-intencion="prueba" target="_blank" rel="noopener noreferrer">
-        <WaGlyph />
-        Probar gratis
+<header class:list={['h-nav', ctaBar && 'h-nav-quiet', !cta && 'h-nav-bare']} data-nav>
+  <nav aria-label="Principal">
+    <div class="h-nav-bar">
+      <a href={home ? '#inicio' : '/'} class="h-nav-logo" aria-label="Tutreino, inicio">
+        <Logo width={34} height={34} aria-hidden="true" />
+        <span class="h-logo-name" aria-hidden="true">tutreino</span>
       </a>
-    )}
-    <button type="button" class="h-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="h-mobile-menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
 
-<div class="h-mm-backdrop" id="h-mm-backdrop" hidden></div>
-<div class="h-mobile-menu" id="h-mobile-menu" hidden>
-  <a href={p('#producto')}>Producto</a>
-  <a href={p('#socios')}>Socios</a>
-  <a href={p('#precios')}>Precios</a>
-  <a href={p('#faq')}>FAQ</a>
-  {cta && <a href={WA.trial} class="h-mm-cta" data-lugar="menu-celular" data-intencion="prueba" target="_blank" rel="noopener noreferrer"><WaGlyph />Probar 30 días gratis</a>}
-  {cta && <p class="h-mm-note">Sin tarjeta</p>}
-</div>
+      <div class="h-nav-links">
+        {before.map((l) => <a href={p(l.href)} data-nav-link>{l.name}</a>)}
+        <button type="button" class:list={[inMenu && 'is-here']} aria-expanded="false" aria-controls="h-nav-menu" data-nav-toggle>
+          Para tu gimnasio
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+        </button>
+        {after.map((l) => <a href={p(l.href)} data-nav-link>{l.name}</a>)}
+      </div>
+
+      <div class="h-nav-right">
+        {cta && (
+          <div class="h-nav-ctas">
+            {home && <a href={WA.demo} class="h-nav-cta h-nav-demo" data-lugar="barra-superior" data-intencion="demo" {...wa}><WaGlyph />Pedir una demo</a>}
+            <a href={WA.trial} class:list={['h-nav-cta', home && 'h-nav-trial']} data-lugar="barra-superior" data-intencion="prueba" {...wa}><WaGlyph />Probar gratis</a>
+          </div>
+        )}
+        <button type="button" class="h-nav-burger" aria-expanded="false" aria-controls="h-nav-menu" data-nav-toggle>
+          <span class="h-nav-word">Menú</span>
+          <span class="h-nav-lines" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="h-nav-grow" id="h-nav-menu">
+      <div class="h-nav-in">
+        <div class="h-nav-panel">
+          <div class="h-nav-main">
+            {[...before, ...after].map((l) => <a href={p(l.href)}>{l.name}</a>)}
+          </div>
+          {menu.map((keys, i) => (
+            <div class="h-nav-col">
+              {keys.map((key) => (
+                <a href={LANDINGS[key].path} class="h-nav-row" aria-current={LANDINGS[key].path === here ? 'page' : undefined}>
+                  <b>{LANDINGS[key].name}</b>
+                  <span>{LANDINGS[key].teaser}</span>
+                </a>
+              ))}
+              {cta && i === 1 && (
+                <a href={WA.demo} class="h-nav-row h-nav-help" data-lugar="menu-gimnasios" data-intencion="demo" {...wa}>
+                  <b>¿No sabés cuál es el tuyo?</b>
+                  <span>Contanos cómo trabajás y armamos una demo para tu gimnasio.</span>
+                </a>
+              )}
+            </div>
+          ))}
+          {cta && <a href={WA.trial} class="h-nav-try" data-lugar="menu-celular" data-intencion="prueba" {...wa}><WaGlyph />Probar 30 días gratis</a>}
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
 
 <script>
-  const burger = document.querySelector('.h-burger');
-  const menu = document.getElementById('h-mobile-menu');
-  const backdrop = document.getElementById('h-mm-backdrop');
-  if (burger && menu && backdrop) {
-    let isOpen = false;
-    let closeTimer: ReturnType<typeof setTimeout>;
-    const open = () => {
-      clearTimeout(closeTimer);
-      isOpen = true;
-      menu.hidden = false;
-      backdrop.hidden = false;
-      requestAnimationFrame(() => { requestAnimationFrame(() => { menu.classList.add('open'); backdrop.classList.add('open'); }); });
-      burger.setAttribute('aria-expanded', 'true');
-      document.body.style.overflow = 'hidden';
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  if (nav) {
+    const toggles = [...nav.querySelectorAll<HTMLButtonElement>('[data-nav-toggle]')];
+    const wide = window.matchMedia('(min-width: 1040px)');
+    let openedAt = 0;
+
+    const isOpen = () => nav.classList.contains('is-open');
+    const set = (open: boolean) => {
+      nav.classList.toggle('is-open', open);
+      toggles.forEach((b) => b.setAttribute('aria-expanded', String(open)));
+      // the phone menu covers the page, so the page stays still and the trial bar steps aside
+      document.documentElement.classList.toggle('h-nav-lock', open && !wide.matches);
+      openedAt = window.scrollY;
     };
-    const close = () => {
-      isOpen = false;
-      menu.classList.remove('open');
-      backdrop.classList.remove('open');
-      burger.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-      closeTimer = setTimeout(() => { if (!isOpen) { menu.hidden = true; backdrop.hidden = true; } }, 300);
-    };
-    burger.addEventListener('click', () => (isOpen ? close() : open()));
-    backdrop.addEventListener('click', close);
-    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen) close(); });
-    window.matchMedia('(min-width: 761px)').addEventListener('change', (e) => { if (e.matches && isOpen) close(); });
+
+    toggles.forEach((b) => b.addEventListener('click', () => set(!isOpen())));
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+    document.addEventListener('click', (e) => { if (isOpen() && !nav.contains(e.target as Node)) set(false); });
+    nav.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !nav.contains(e.relatedTarget as Node)) set(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !isOpen()) return;
+      set(false);
+      toggles.find((b) => b.offsetParent !== null)?.focus();
+    });
+    window.addEventListener('scroll', () => { if (isOpen() && wide.matches && Math.abs(window.scrollY - openedAt) > 120) set(false); }, { passive: true });
+    wide.addEventListener('change', () => { if (isOpen()) set(false); });
+
+    // The bar shrinks, and on the homepage offers the trial, once the hero's trial button (or the title) is behind it
+    const mark = document.querySelector('[data-lugar="portada"][data-intencion="prueba"]') ?? document.querySelector('h1');
+    if (mark) {
+      new IntersectionObserver(([e]) => nav.classList.toggle('is-down', !e.isIntersecting && e.boundingClientRect.top < 200), { rootMargin: '-82px 0px 0px' }).observe(mark);
+    }
+
+    // Homepage: mark the section that crosses the upper third of the window
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-nav-link][href^="#"]')];
+    const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
+      const link = links.find((a) => a.hash === `#${e.target.id}`);
+      if (e.isIntersecting) link?.setAttribute('aria-current', 'true');
+      else link?.removeAttribute('aria-current');
+    }), { rootMargin: '-30% 0px -70% 0px' });
+    links.forEach((a) => { const section = document.querySelector(a.hash); if (section) spy.observe(section); });
   }
 </script>
+
+<style is:global>
+.h-nav {
+  --lift: #1c273b;        /* ink, one step lighter: hovers and quiet buttons */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  position: fixed; top: 12px; left: 0; right: 0; z-index: 50;
+  width: calc(100% - 24px); margin-inline: auto;
+  background: var(--ink); color: #fff; border-radius: 20px; overflow: hidden;
+  /* the light edge keeps the bar visible over the ink video band */
+  box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 18px 40px -20px rgba(11,18,32,.55);
+}
+.h-nav a { color: inherit; text-decoration: none; }
+.h-nav button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.h-root .h-nav a:focus-visible, .h-root .h-nav button:focus-visible { outline: 2px solid #8cc1ff; outline-offset: -3px; border-radius: 12px; }
+
+.h-nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 58px; padding: 0 6px 0 12px; }
+.h-nav-logo { display: inline-flex; align-items: center; gap: 9px; height: 46px; }
+.h-nav-logo svg { display: block; width: 32px; height: 32px; flex-shrink: 0; }
+.h-nav .h-logo-name { font-size: 26px; color: #fff; }
+.h-nav-links { display: none; }
+.h-nav-right { display: flex; align-items: center; gap: 4px; }
+
+.h-nav-ctas { display: grid; }
+.h-nav-cta {
+  grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 46px; padding: 0 16px; border-radius: 14px;
+  background: var(--brand-ink); font-size: 16px; font-weight: 700; white-space: nowrap;
+  transition: background-color .18s ease, opacity .2s ease, visibility .2s;
+}
+.h-nav-cta:hover { background: #0070f0; }
+.h-nav-demo { background: var(--lift); }
+.h-nav-demo:hover { background: #27354e; }
+.h-nav-demo .wa-glyph { color: var(--wa); }
+/* homepage: demo while the hero's trial button is on screen, trial afterwards */
+.h-nav-trial, .h-nav.is-down .h-nav-demo { opacity: 0; visibility: hidden; }
+.h-nav.is-down .h-nav-trial { opacity: 1; visibility: visible; }
+
+.h-nav-burger { display: inline-flex; align-items: center; justify-content: center; gap: 11px; min-width: 46px; height: 46px; border-radius: 14px; font-weight: 700; transition: background-color .18s ease; }
+.h-nav .h-nav-burger { padding: 0 14px; font-weight: 700; }
+.h-nav.is-open .h-nav-burger { background: var(--lift); }
+.h-nav-lines { position: relative; width: 20px; height: 10px; }
+.h-nav-lines i { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform .28s var(--ease); }
+.h-nav-lines i:first-child { top: 0; }
+.h-nav-lines i:last-child { bottom: 0; }
+.h-nav.is-open .h-nav-lines i:first-child { transform: translateY(4px) rotate(45deg); }
+.h-nav.is-open .h-nav-lines i:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+/* the bar's own height grows; closed, nothing inside can be reached with the keyboard */
+.h-nav-grow { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .42s var(--ease); }
+.h-nav.is-open .h-nav-grow { grid-template-rows: 1fr; }
+.h-nav-in { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s linear .42s; }
+.h-nav.is-open .h-nav-in { visibility: visible; transition: none; }
+.h-nav-panel { padding: 8px; }
+.h-nav-main a { display: block; padding: 9px 12px 7px; border-radius: 14px; font-family: var(--f-head); font-weight: var(--w-head); font-size: 34px; line-height: 1.12; letter-spacing: -.025em; }
+.h-nav-main { padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #263248; }
+.h-nav-row { display: flex; align-items: center; min-height: 44px; padding: 4px 12px; border-radius: 14px; transition: background-color .18s ease; }
+.h-nav-row b { font-size: 17px; font-weight: 600; color: #d5deeb; }
+.h-nav-row span, .h-nav-help { display: none; }
+.h-nav-row:hover, .h-nav-main a:hover, .h-nav-row[aria-current] { background: var(--lift); }
+.h-nav-try { display: flex; align-items: center; justify-content: center; gap: 9px; height: 54px; margin-top: 12px; border-radius: 13px; background: var(--brand-ink); font-size: 17px; font-weight: 700; }
+.h-nav-try:hover { background: #0070f0; }
+
+@media (max-width: 1039px) {
+  /* short phones scroll inside the menu */
+  .h-nav.is-open .h-nav-in { max-height: calc(100vh - 82px); max-height: calc(100dvh - 82px); overflow-y: auto; overscroll-behavior: contain; }
+  .h-nav-lock, .h-nav-lock body { overflow: hidden; }
+  html.h-nav-lock .h-bar { transform: translateY(110%); visibility: hidden; }
+}
+@media (max-width: 760px) {
+  .h-nav-quiet .h-nav-ctas { display: none; }
+  /* with the button in the bar there is no room for the word */
+  .h-nav-ctas + .h-nav-burger { padding: 0 13px; }
+  .h-nav:not(.h-nav-quiet) .h-nav-ctas + .h-nav-burger .h-nav-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 389px) { .h-nav-ctas .h-nav-cta { padding: 0 14px; } .h-nav-ctas .wa-glyph { display: none; } }
+@media (max-width: 350px) { .h-nav:not(.h-nav-quiet, .h-nav-bare) .h-logo-name { display: none; } }
+/* tablets: sections on the left, pages on the right */
+@media (min-width: 640px) and (max-width: 1039px) {
+  .h-nav-panel { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; }
+  .h-nav-main { grid-row: span 2; margin: 0; padding: 0; border: 0; }
+  .h-nav-try { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1040px) {
+  .h-nav { top: 18px; width: 980px; border-radius: 22px; transition: width .42s var(--ease); }
+  .h-nav-bar { height: 64px; padding: 0 9px 0 16px; }
+  .h-nav-logo { gap: 10px; transition: gap .42s var(--ease); }
+  .h-nav-logo svg { width: 34px; height: 34px; }
+  .h-nav .h-logo-name { width: 98px; padding: 3px 0; overflow: hidden; font-size: 28px; transition: width .42s var(--ease), opacity .2s ease; }
+  .h-nav.is-down:not(.is-open) { width: 856px; }
+  .h-nav.is-down:not(.is-open) .h-nav-logo { gap: 0; }
+  .h-nav.is-down:not(.is-open) .h-logo-name { width: 0; opacity: 0; }
+
+  .h-nav-links { display: flex; gap: 2px; }
+  .h-nav-links a, .h-nav .h-nav-links button { display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 13px; border-radius: 12px; font-size: 16px; font-weight: 600; color: #d5deeb; white-space: nowrap; transition: background-color .18s ease, color .18s ease; }
+  .h-nav-links svg { width: 12px; height: 12px; transition: transform .25s var(--ease); }
+  .h-nav.is-open .h-nav-links svg { transform: rotate(180deg); }
+  .h-nav-links a:hover, .h-nav .h-nav-links button:hover, .h-nav.is-open .h-nav-links button { background: var(--lift); color: #fff; }
+  .h-nav .h-nav-links a[aria-current], .h-nav:not(.is-open) .h-nav-links button.is-here { background: #fff; color: var(--ink); }
+  .h-nav-cta { padding: 0 17px; border-radius: 13px; }
+  .h-nav .h-nav-burger, .h-nav-main, .h-nav-try, .h-nav-bare .h-nav-right { display: none; }
+
+  .h-nav-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 980px; padding: 10px 12px 14px; }
+  .h-nav-col { display: flex; flex-direction: column; }
+  .h-nav-row, .h-nav-help { display: block; min-height: 0; padding: 11px 16px; }
+  .h-nav-row b { display: block; font-family: var(--f-head); font-weight: var(--w-head); font-size: 23px; line-height: 1.1; letter-spacing: -.02em; color: #fff; }
+  .h-nav-row span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.4; color: #a9b6c9; text-wrap: balance; }
+  .h-nav-help { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; background: var(--brand-ink); }
+  .h-nav-help span { color: #dcebff; }
+  .h-nav-help:hover { background: #0070f0; }
+}
+</style>
